@@ -1,0 +1,29 @@
+name: Package checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: hirsel-lang/.github/.github/actions/setup-hirsel-github@115c18d158bddc4778bcada4237d6a8a91579768
+      - run: |
+          hirsel fetch . --locked
+          hirsel fmt --check .
+          hirsel check . --frozen
+          hirsel audit . --locked
