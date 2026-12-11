@@ -1,3 +1,8 @@
+//! RFC 9218 extensible HTTP Priority fields as Structured Fields dictionaries.
+//!
+//! Parses, overlays, and formats `Priority` urgency and incremental flags
+//! (`default`, `priority`, `parse`, `parse_onto`, `format`, `field_value`).
+
 // RFC 9218 Priority fields as RFC 8941 Structured Fields dictionaries.
 /// RFC 9218 §4.1: default urgency when omitted or out of range.
 pub const DEFAULT_URGENCY: u8 = 3

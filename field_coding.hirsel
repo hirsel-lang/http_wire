@@ -1,3 +1,9 @@
+//! RFC 7541 prefixed integers and canonical Huffman coding for HPACK and QPACK.
+//!
+//! Encodes and decodes N-bit prefixed integers (`read_prefixed`, `write_prefixed`)
+//! and static HTTP header Huffman strings (`huffman_len`, `huffman_encode`,
+//! `huffman_decode`) with typed `CodingError` refusals.
+
 // RFC 7541 §5.1 prefixed integers and §5.2/Appendix B Huffman coding, which QPACK
 // (RFC 9204 §4.1.1, §4.1.2) reuses. The tables are transcribed mechanically from the RFC text.
 //
