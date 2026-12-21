@@ -293,11 +293,14 @@ fn skip_inner_list(b: Bytes, mut at: u64, end: u64) -> bool noalloc {
 }
 
 /// Parses an RFC 9218 Priority dictionary onto base. Unknown or out-of-range parameters
-/// are ignored; syntax errors leave base unchanged (RFC 9218 §4, RFC 8941 §4.2.2).
+/// are ignored; syntax errors leave base unchanged (RFC 9218 §4, RFC 9651 §4.2.2).
 pub fn parse_onto(input: Bytes, base: Priority) -> Priority noalloc {
     let mut end = list.len(input)
     let mut at: u64 = 0
-    skip_ows(input, mut at, end)
+    // RFC 9651 section 4.2 discards only leading SP; a leading HTAB is a parse error.
+    while at < end && input[at] == 0x20 {
+        at += 1
+    }
     while end > at && is_ows(input[end - 1]) {
         end -= 1
     }

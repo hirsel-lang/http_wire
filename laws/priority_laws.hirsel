@@ -1,0 +1,125 @@
+@test
+fn structured_field_dictionary_rows_set_priority_by_rfc9218() -> Result[(), String] {
+    let base = priority.priority(1, true)
+    let mut checked = 0u64
+    let mut bad = string.new()
+    for row in sf_dictionary_rows() {
+        let raw = unhex(row.raw_hex)
+        let expected = priority.priority(row.urgency, row.incremental)
+        if priority.parse(raw) != expected {
+            string.push(mut bad, "A[\(row.case_id)] ")
+        }
+        let onto = if row.must_fail {
+            base
+        } else {
+            priority.priority(
+                if row.u_valid {
+                    row.urgency
+                } else {
+                    base.urgency
+                },
+                if row.i_valid {
+                    row.incremental
+                } else {
+                    base.incremental
+                },
+            )
+        }
+        if priority.parse_onto(raw, base) != onto {
+            string.push(mut bad, "B[\(row.case_id)] ")
+        }
+        let mut extended = clone(raw)
+        if !only_ows(raw) {
+            list.append(mut extended, b", ")
+        }
+        list.append(mut extended, b"u=5, i")
+        let last = if row.must_fail {
+            priority.default()
+        } else {
+            priority.priority(5, true)
+        }
+        if priority.parse(extended) != last {
+            string.push(mut bad, "C[\(row.case_id)] ")
+        }
+        checked += 1
+    }
+    if !string.is_empty(bad) {
+        fail(bad)
+    }
+    assert(checked == 433, "the structured-field-tests dictionary corpus has 433 rows")
+}
+
+@test
+fn rfc9218_members_are_last_wins_and_invalid_values_fall_back() -> Result[(), String] {
+    let cases: List[
+        (Bytes, u8, bool),
+    ] = [
+        (b"", 3u8, false),
+        (b"u=0", 0u8, false),
+        (b"u=7, i", 7u8, true),
+        (b"i=?1, u=2;foo=bar, extra=\"a, b\", list=(1 2)", 2u8, true),
+        (b"u=1, u=5, i, i=?0", 5u8, false),
+        (b"u=8, i=?1", 3u8, true),
+        (b"u=-1", 3u8, false),
+        (b"u=1.0", 3u8, false),
+        (b"u=(1), i=(?1)", 3u8, false),
+        (b"u=2, u=9", 3u8, false),
+        (b"i=1", 3u8, false),
+        (b"u=1, U=0", 3u8, false),
+        (b"u=1,", 3u8, false),
+    ]
+    for (raw, urgency, incremental) in cases {
+        if priority.parse(raw) != priority.priority(urgency, incremental) {
+            return Error(string.from("RFC 9218 section 4 member rule broken"))
+        }
+    }
+    let base = priority.priority(6, true)
+    assert(priority.parse_onto(b"u=1, U=0", base) == base, "syntax error moved the base")?
+    assert(priority.parse_onto(b"i=?0", base) == priority.priority(6, false), "i=?0 ignored")?
+    assert(priority.parse_onto(b"u=9", base) == base, "out-of-range u replaced the base")
+}
+
+@test
+fn rfc9218_field_values_are_canonical_and_reparse() -> Result[(), String] {
+    for u in 0u8 .. 8u8 {
+        for incremental in [false, true] {
+            let p = priority.priority(u, incremental)
+            let mut out: Bytes = list.new()
+            priority.format(p, mut out)
+            let mut want: Bytes = list.new()
+            list.append(mut want, b"u=")
+            list.push(mut want, b'0' + u)
+            if incremental {
+                list.append(mut want, b", i")
+            }
+            assert(list.compare_bytes(out, want) == Equal, "Priority field is not u=N[, i]")?
+            assert(priority.parse(out) == p, "formatted Priority did not reparse")?
+        }
+    }
+    assert(priority.priority(200, false).urgency == 7, "urgency above 7 was not clamped")
+}
+
+fn only_ows(raw: Bytes) -> bool {
+    for b in raw {
+        if b != 0x20 && b != 0x09 {
+            return false
+        }
+    }
+    true
+}
+
+fn unhex(hex: String) -> Bytes {
+    let mut raw: Bytes = list.new()
+    if !std.hex.decode(mut raw, string.into_bytes(clone(hex))) {
+        fail("a fixture row is not base16")
+    }
+    raw
+}
+
+fn assert(ok: bool, message: String) -> Result[(), String] {
+    if ok {
+        Ok(())
+    } else {
+        Error(string.from(message))
+    }
+}

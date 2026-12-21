@@ -1,0 +1,5211 @@
+// Restated from httpwg/structured-field-tests d2631437ac370a3a231be9f1d71aa8bfbf91a007; see LICENSE-structured-field-tests.
+type SfDictionaryRow {
+    case_id: String,
+    raw_hex: String,
+    must_fail: bool,
+    urgency: u8,
+    incremental: bool,
+    u_valid: bool,
+    i_valid: bool
+}
+
+fn sf_dictionary_rows() -> List[SfDictionaryRow] {
+    let mut rows: List[SfDictionaryRow] = list.with_capacity(433)
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "dictionary.json:basic dictionary",
+            raw_hex: "656e3d224170706c65706965222c2064613d3a77345a696247563077365a796447554b3a",
+            must_fail: false,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "dictionary.json:empty dictionary",
+            raw_hex: "",
+            must_fail: false,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "dictionary.json:single item dictionary",
+            raw_hex: "613d31",
+            must_fail: false,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "dictionary.json:list item dictionary",
+            raw_hex: "613d2831203229",
+            must_fail: false,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "dictionary.json:single list item dictionary",
+            raw_hex: "613d283129",
+            must_fail: false,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "dictionary.json:empty list item dictionary",
+            raw_hex: "613d2829",
+            must_fail: false,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "dictionary.json:no whitespace dictionary",
+            raw_hex: "613d312c623d32",
+            must_fail: false,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "dictionary.json:extra whitespace dictionary",
+            raw_hex: "613d31202c2020623d32",
+            must_fail: false,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "dictionary.json:tab separated dictionary",
+            raw_hex: "613d31092c09623d32",
+            must_fail: false,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "dictionary.json:leading whitespace dictionary",
+            raw_hex: "2020202020613d31202c2020623d32",
+            must_fail: false,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "dictionary.json:whitespace before = dictionary",
+            raw_hex: "61203d312c20623d32",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "dictionary.json:whitespace after = dictionary",
+            raw_hex: "613d312c20623d2032",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "dictionary.json:two lines dictionary",
+            raw_hex: "613d312c20623d32",
+            must_fail: false,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "dictionary.json:missing value dictionary",
+            raw_hex: "613d312c20622c20633d33",
+            must_fail: false,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "dictionary.json:all missing value dictionary",
+            raw_hex: "612c20622c2063",
+            must_fail: false,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "dictionary.json:start missing value dictionary",
+            raw_hex: "612c20623d32",
+            must_fail: false,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "dictionary.json:end missing value dictionary",
+            raw_hex: "613d312c2062",
+            must_fail: false,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "dictionary.json:missing value with params dictionary",
+            raw_hex: "613d312c20623b666f6f3d392c20633d33",
+            must_fail: false,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "dictionary.json:explicit true value with params dictionary",
+            raw_hex: "613d312c20623d3f313b666f6f3d392c20633d33",
+            must_fail: false,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "dictionary.json:trailing comma dictionary",
+            raw_hex: "613d312c20623d322c",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "dictionary.json:empty item dictionary",
+            raw_hex: "613d312c2c623d322c",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "dictionary.json:duplicate key dictionary",
+            raw_hex: "613d312c623d322c613d33",
+            must_fail: false,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "dictionary.json:dictionary key ordering",
+            raw_hex: "6d2c207a2c2074",
+            must_fail: false,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "dictionary.json:numeric key dictionary",
+            raw_hex: "613d312c31623d322c613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "dictionary.json:uppercase key dictionary",
+            raw_hex: "613d312c423d322c613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "dictionary.json:bad key dictionary",
+            raw_hex: "613d312c62213d322c613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "examples.json:Example-DictHeader",
+            raw_hex: "656e3d224170706c65706965222c2064613d3a77345a696247563077365a796447553d3a",
+            must_fail: false,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "examples.json:Example-DictHeader (boolean values)",
+            raw_hex: "613d3f302c20622c20633b20666f6f3d626172",
+            must_fail: false,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "examples.json:Example-DictListHeader",
+            raw_hex: "726174696e673d312e352c206665656c696e67733d286a6f79207361646e65737329",
+            must_fail: false,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "examples.json:Example-MixDict",
+            raw_hex: "613d28312032292c20623d332c20633d343b61613d62622c20643d28352036293b76616c6964",
+            must_fail: false,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "examples.json:Example-Hdr (dictionary on one line)",
+            raw_hex: "666f6f3d312c206261723d32",
+            must_fail: false,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "examples.json:Example-Hdr (dictionary on two lines)",
+            raw_hex: "666f6f3d312c206261723d32",
+            must_fail: false,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x00 as a single-character dictionary key",
+            raw_hex: "003d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x01 as a single-character dictionary key",
+            raw_hex: "013d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x02 as a single-character dictionary key",
+            raw_hex: "023d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x03 as a single-character dictionary key",
+            raw_hex: "033d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x04 as a single-character dictionary key",
+            raw_hex: "043d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x05 as a single-character dictionary key",
+            raw_hex: "053d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x06 as a single-character dictionary key",
+            raw_hex: "063d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x07 as a single-character dictionary key",
+            raw_hex: "073d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x08 as a single-character dictionary key",
+            raw_hex: "083d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x09 as a single-character dictionary key",
+            raw_hex: "093d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x0a as a single-character dictionary key",
+            raw_hex: "0a3d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x0b as a single-character dictionary key",
+            raw_hex: "0b3d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x0c as a single-character dictionary key",
+            raw_hex: "0c3d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x0d as a single-character dictionary key",
+            raw_hex: "0d3d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x0e as a single-character dictionary key",
+            raw_hex: "0e3d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x0f as a single-character dictionary key",
+            raw_hex: "0f3d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x10 as a single-character dictionary key",
+            raw_hex: "103d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x11 as a single-character dictionary key",
+            raw_hex: "113d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x12 as a single-character dictionary key",
+            raw_hex: "123d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x13 as a single-character dictionary key",
+            raw_hex: "133d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x14 as a single-character dictionary key",
+            raw_hex: "143d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x15 as a single-character dictionary key",
+            raw_hex: "153d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x16 as a single-character dictionary key",
+            raw_hex: "163d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x17 as a single-character dictionary key",
+            raw_hex: "173d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x18 as a single-character dictionary key",
+            raw_hex: "183d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x19 as a single-character dictionary key",
+            raw_hex: "193d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x1a as a single-character dictionary key",
+            raw_hex: "1a3d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x1b as a single-character dictionary key",
+            raw_hex: "1b3d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x1c as a single-character dictionary key",
+            raw_hex: "1c3d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x1d as a single-character dictionary key",
+            raw_hex: "1d3d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x1e as a single-character dictionary key",
+            raw_hex: "1e3d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x1f as a single-character dictionary key",
+            raw_hex: "1f3d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x20 as a single-character dictionary key",
+            raw_hex: "3d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x21 as a single-character dictionary key",
+            raw_hex: "213d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x22 as a single-character dictionary key",
+            raw_hex: "223d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x23 as a single-character dictionary key",
+            raw_hex: "233d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x24 as a single-character dictionary key",
+            raw_hex: "243d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x25 as a single-character dictionary key",
+            raw_hex: "253d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x26 as a single-character dictionary key",
+            raw_hex: "263d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x27 as a single-character dictionary key",
+            raw_hex: "273d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x28 as a single-character dictionary key",
+            raw_hex: "283d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x29 as a single-character dictionary key",
+            raw_hex: "293d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x2a as a single-character dictionary key",
+            raw_hex: "2a3d31",
+            must_fail: false,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x2b as a single-character dictionary key",
+            raw_hex: "2b3d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x2c as a single-character dictionary key",
+            raw_hex: "2c3d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x2d as a single-character dictionary key",
+            raw_hex: "2d3d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x2e as a single-character dictionary key",
+            raw_hex: "2e3d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x2f as a single-character dictionary key",
+            raw_hex: "2f3d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x30 as a single-character dictionary key",
+            raw_hex: "303d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x31 as a single-character dictionary key",
+            raw_hex: "313d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x32 as a single-character dictionary key",
+            raw_hex: "323d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x33 as a single-character dictionary key",
+            raw_hex: "333d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x34 as a single-character dictionary key",
+            raw_hex: "343d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x35 as a single-character dictionary key",
+            raw_hex: "353d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x36 as a single-character dictionary key",
+            raw_hex: "363d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x37 as a single-character dictionary key",
+            raw_hex: "373d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x38 as a single-character dictionary key",
+            raw_hex: "383d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x39 as a single-character dictionary key",
+            raw_hex: "393d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x3a as a single-character dictionary key",
+            raw_hex: "3a3d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x3b as a single-character dictionary key",
+            raw_hex: "3b3d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x3c as a single-character dictionary key",
+            raw_hex: "3c3d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x3d as a single-character dictionary key",
+            raw_hex: "3d3d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x3e as a single-character dictionary key",
+            raw_hex: "3e3d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x3f as a single-character dictionary key",
+            raw_hex: "3f3d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x40 as a single-character dictionary key",
+            raw_hex: "403d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x41 as a single-character dictionary key",
+            raw_hex: "413d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x42 as a single-character dictionary key",
+            raw_hex: "423d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x43 as a single-character dictionary key",
+            raw_hex: "433d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x44 as a single-character dictionary key",
+            raw_hex: "443d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x45 as a single-character dictionary key",
+            raw_hex: "453d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x46 as a single-character dictionary key",
+            raw_hex: "463d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x47 as a single-character dictionary key",
+            raw_hex: "473d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x48 as a single-character dictionary key",
+            raw_hex: "483d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x49 as a single-character dictionary key",
+            raw_hex: "493d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x4a as a single-character dictionary key",
+            raw_hex: "4a3d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x4b as a single-character dictionary key",
+            raw_hex: "4b3d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x4c as a single-character dictionary key",
+            raw_hex: "4c3d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x4d as a single-character dictionary key",
+            raw_hex: "4d3d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x4e as a single-character dictionary key",
+            raw_hex: "4e3d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x4f as a single-character dictionary key",
+            raw_hex: "4f3d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x50 as a single-character dictionary key",
+            raw_hex: "503d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x51 as a single-character dictionary key",
+            raw_hex: "513d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x52 as a single-character dictionary key",
+            raw_hex: "523d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x53 as a single-character dictionary key",
+            raw_hex: "533d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x54 as a single-character dictionary key",
+            raw_hex: "543d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x55 as a single-character dictionary key",
+            raw_hex: "553d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x56 as a single-character dictionary key",
+            raw_hex: "563d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x57 as a single-character dictionary key",
+            raw_hex: "573d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x58 as a single-character dictionary key",
+            raw_hex: "583d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x59 as a single-character dictionary key",
+            raw_hex: "593d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x5a as a single-character dictionary key",
+            raw_hex: "5a3d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x5b as a single-character dictionary key",
+            raw_hex: "5b3d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x5c as a single-character dictionary key",
+            raw_hex: "5c3d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x5d as a single-character dictionary key",
+            raw_hex: "5d3d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x5e as a single-character dictionary key",
+            raw_hex: "5e3d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x5f as a single-character dictionary key",
+            raw_hex: "5f3d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x60 as a single-character dictionary key",
+            raw_hex: "603d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x61 as a single-character dictionary key",
+            raw_hex: "613d31",
+            must_fail: false,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x62 as a single-character dictionary key",
+            raw_hex: "623d31",
+            must_fail: false,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x63 as a single-character dictionary key",
+            raw_hex: "633d31",
+            must_fail: false,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x64 as a single-character dictionary key",
+            raw_hex: "643d31",
+            must_fail: false,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x65 as a single-character dictionary key",
+            raw_hex: "653d31",
+            must_fail: false,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x66 as a single-character dictionary key",
+            raw_hex: "663d31",
+            must_fail: false,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x67 as a single-character dictionary key",
+            raw_hex: "673d31",
+            must_fail: false,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x68 as a single-character dictionary key",
+            raw_hex: "683d31",
+            must_fail: false,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x69 as a single-character dictionary key",
+            raw_hex: "693d31",
+            must_fail: false,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x6a as a single-character dictionary key",
+            raw_hex: "6a3d31",
+            must_fail: false,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x6b as a single-character dictionary key",
+            raw_hex: "6b3d31",
+            must_fail: false,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x6c as a single-character dictionary key",
+            raw_hex: "6c3d31",
+            must_fail: false,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x6d as a single-character dictionary key",
+            raw_hex: "6d3d31",
+            must_fail: false,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x6e as a single-character dictionary key",
+            raw_hex: "6e3d31",
+            must_fail: false,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x6f as a single-character dictionary key",
+            raw_hex: "6f3d31",
+            must_fail: false,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x70 as a single-character dictionary key",
+            raw_hex: "703d31",
+            must_fail: false,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x71 as a single-character dictionary key",
+            raw_hex: "713d31",
+            must_fail: false,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x72 as a single-character dictionary key",
+            raw_hex: "723d31",
+            must_fail: false,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x73 as a single-character dictionary key",
+            raw_hex: "733d31",
+            must_fail: false,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x74 as a single-character dictionary key",
+            raw_hex: "743d31",
+            must_fail: false,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x75 as a single-character dictionary key",
+            raw_hex: "753d31",
+            must_fail: false,
+            urgency: 1u8,
+            incremental: false,
+            u_valid: true,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x76 as a single-character dictionary key",
+            raw_hex: "763d31",
+            must_fail: false,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x77 as a single-character dictionary key",
+            raw_hex: "773d31",
+            must_fail: false,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x78 as a single-character dictionary key",
+            raw_hex: "783d31",
+            must_fail: false,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x79 as a single-character dictionary key",
+            raw_hex: "793d31",
+            must_fail: false,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x7a as a single-character dictionary key",
+            raw_hex: "7a3d31",
+            must_fail: false,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x7b as a single-character dictionary key",
+            raw_hex: "7b3d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x7c as a single-character dictionary key",
+            raw_hex: "7c3d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x7d as a single-character dictionary key",
+            raw_hex: "7d3d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x7e as a single-character dictionary key",
+            raw_hex: "7e3d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x7f as a single-character dictionary key",
+            raw_hex: "7f3d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x00 in dictionary key",
+            raw_hex: "6100613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x01 in dictionary key",
+            raw_hex: "6101613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x02 in dictionary key",
+            raw_hex: "6102613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x03 in dictionary key",
+            raw_hex: "6103613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x04 in dictionary key",
+            raw_hex: "6104613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x05 in dictionary key",
+            raw_hex: "6105613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x06 in dictionary key",
+            raw_hex: "6106613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x07 in dictionary key",
+            raw_hex: "6107613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x08 in dictionary key",
+            raw_hex: "6108613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x09 in dictionary key",
+            raw_hex: "6109613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x0a in dictionary key",
+            raw_hex: "610a613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x0b in dictionary key",
+            raw_hex: "610b613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x0c in dictionary key",
+            raw_hex: "610c613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x0d in dictionary key",
+            raw_hex: "610d613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x0e in dictionary key",
+            raw_hex: "610e613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x0f in dictionary key",
+            raw_hex: "610f613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x10 in dictionary key",
+            raw_hex: "6110613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x11 in dictionary key",
+            raw_hex: "6111613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x12 in dictionary key",
+            raw_hex: "6112613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x13 in dictionary key",
+            raw_hex: "6113613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x14 in dictionary key",
+            raw_hex: "6114613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x15 in dictionary key",
+            raw_hex: "6115613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x16 in dictionary key",
+            raw_hex: "6116613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x17 in dictionary key",
+            raw_hex: "6117613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x18 in dictionary key",
+            raw_hex: "6118613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x19 in dictionary key",
+            raw_hex: "6119613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x1a in dictionary key",
+            raw_hex: "611a613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x1b in dictionary key",
+            raw_hex: "611b613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x1c in dictionary key",
+            raw_hex: "611c613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x1d in dictionary key",
+            raw_hex: "611d613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x1e in dictionary key",
+            raw_hex: "611e613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x1f in dictionary key",
+            raw_hex: "611f613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x20 in dictionary key",
+            raw_hex: "6120613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x21 in dictionary key",
+            raw_hex: "6121613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x22 in dictionary key",
+            raw_hex: "6122613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x23 in dictionary key",
+            raw_hex: "6123613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x24 in dictionary key",
+            raw_hex: "6124613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x25 in dictionary key",
+            raw_hex: "6125613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x26 in dictionary key",
+            raw_hex: "6126613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x27 in dictionary key",
+            raw_hex: "6127613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x28 in dictionary key",
+            raw_hex: "6128613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x29 in dictionary key",
+            raw_hex: "6129613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x2a in dictionary key",
+            raw_hex: "612a613d31",
+            must_fail: false,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x2b in dictionary key",
+            raw_hex: "612b613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x2c in dictionary key",
+            raw_hex: "612c613d31",
+            must_fail: false,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x2d in dictionary key",
+            raw_hex: "612d613d31",
+            must_fail: false,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x2e in dictionary key",
+            raw_hex: "612e613d31",
+            must_fail: false,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x2f in dictionary key",
+            raw_hex: "612f613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x30 in dictionary key",
+            raw_hex: "6130613d31",
+            must_fail: false,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x31 in dictionary key",
+            raw_hex: "6131613d31",
+            must_fail: false,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x32 in dictionary key",
+            raw_hex: "6132613d31",
+            must_fail: false,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x33 in dictionary key",
+            raw_hex: "6133613d31",
+            must_fail: false,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x34 in dictionary key",
+            raw_hex: "6134613d31",
+            must_fail: false,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x35 in dictionary key",
+            raw_hex: "6135613d31",
+            must_fail: false,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x36 in dictionary key",
+            raw_hex: "6136613d31",
+            must_fail: false,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x37 in dictionary key",
+            raw_hex: "6137613d31",
+            must_fail: false,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x38 in dictionary key",
+            raw_hex: "6138613d31",
+            must_fail: false,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x39 in dictionary key",
+            raw_hex: "6139613d31",
+            must_fail: false,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x3a in dictionary key",
+            raw_hex: "613a613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x3b in dictionary key",
+            raw_hex: "613b613d31",
+            must_fail: false,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x3c in dictionary key",
+            raw_hex: "613c613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x3d in dictionary key",
+            raw_hex: "613d613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x3e in dictionary key",
+            raw_hex: "613e613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x3f in dictionary key",
+            raw_hex: "613f613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x40 in dictionary key",
+            raw_hex: "6140613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x41 in dictionary key",
+            raw_hex: "6141613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x42 in dictionary key",
+            raw_hex: "6142613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x43 in dictionary key",
+            raw_hex: "6143613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x44 in dictionary key",
+            raw_hex: "6144613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x45 in dictionary key",
+            raw_hex: "6145613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x46 in dictionary key",
+            raw_hex: "6146613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x47 in dictionary key",
+            raw_hex: "6147613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x48 in dictionary key",
+            raw_hex: "6148613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x49 in dictionary key",
+            raw_hex: "6149613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x4a in dictionary key",
+            raw_hex: "614a613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x4b in dictionary key",
+            raw_hex: "614b613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x4c in dictionary key",
+            raw_hex: "614c613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x4d in dictionary key",
+            raw_hex: "614d613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x4e in dictionary key",
+            raw_hex: "614e613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x4f in dictionary key",
+            raw_hex: "614f613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x50 in dictionary key",
+            raw_hex: "6150613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x51 in dictionary key",
+            raw_hex: "6151613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x52 in dictionary key",
+            raw_hex: "6152613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x53 in dictionary key",
+            raw_hex: "6153613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x54 in dictionary key",
+            raw_hex: "6154613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x55 in dictionary key",
+            raw_hex: "6155613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x56 in dictionary key",
+            raw_hex: "6156613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x57 in dictionary key",
+            raw_hex: "6157613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x58 in dictionary key",
+            raw_hex: "6158613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x59 in dictionary key",
+            raw_hex: "6159613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x5a in dictionary key",
+            raw_hex: "615a613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x5b in dictionary key",
+            raw_hex: "615b613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x5c in dictionary key",
+            raw_hex: "615c613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x5d in dictionary key",
+            raw_hex: "615d613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x5e in dictionary key",
+            raw_hex: "615e613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x5f in dictionary key",
+            raw_hex: "615f613d31",
+            must_fail: false,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x60 in dictionary key",
+            raw_hex: "6160613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x61 in dictionary key",
+            raw_hex: "6161613d31",
+            must_fail: false,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x62 in dictionary key",
+            raw_hex: "6162613d31",
+            must_fail: false,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x63 in dictionary key",
+            raw_hex: "6163613d31",
+            must_fail: false,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x64 in dictionary key",
+            raw_hex: "6164613d31",
+            must_fail: false,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x65 in dictionary key",
+            raw_hex: "6165613d31",
+            must_fail: false,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x66 in dictionary key",
+            raw_hex: "6166613d31",
+            must_fail: false,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x67 in dictionary key",
+            raw_hex: "6167613d31",
+            must_fail: false,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x68 in dictionary key",
+            raw_hex: "6168613d31",
+            must_fail: false,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x69 in dictionary key",
+            raw_hex: "6169613d31",
+            must_fail: false,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x6a in dictionary key",
+            raw_hex: "616a613d31",
+            must_fail: false,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x6b in dictionary key",
+            raw_hex: "616b613d31",
+            must_fail: false,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x6c in dictionary key",
+            raw_hex: "616c613d31",
+            must_fail: false,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x6d in dictionary key",
+            raw_hex: "616d613d31",
+            must_fail: false,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x6e in dictionary key",
+            raw_hex: "616e613d31",
+            must_fail: false,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x6f in dictionary key",
+            raw_hex: "616f613d31",
+            must_fail: false,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x70 in dictionary key",
+            raw_hex: "6170613d31",
+            must_fail: false,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x71 in dictionary key",
+            raw_hex: "6171613d31",
+            must_fail: false,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x72 in dictionary key",
+            raw_hex: "6172613d31",
+            must_fail: false,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x73 in dictionary key",
+            raw_hex: "6173613d31",
+            must_fail: false,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x74 in dictionary key",
+            raw_hex: "6174613d31",
+            must_fail: false,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x75 in dictionary key",
+            raw_hex: "6175613d31",
+            must_fail: false,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x76 in dictionary key",
+            raw_hex: "6176613d31",
+            must_fail: false,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x77 in dictionary key",
+            raw_hex: "6177613d31",
+            must_fail: false,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x78 in dictionary key",
+            raw_hex: "6178613d31",
+            must_fail: false,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x79 in dictionary key",
+            raw_hex: "6179613d31",
+            must_fail: false,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x7a in dictionary key",
+            raw_hex: "617a613d31",
+            must_fail: false,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x7b in dictionary key",
+            raw_hex: "617b613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x7c in dictionary key",
+            raw_hex: "617c613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x7d in dictionary key",
+            raw_hex: "617d613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x7e in dictionary key",
+            raw_hex: "617e613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x7f in dictionary key",
+            raw_hex: "617f613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x00 starting a dictionary key",
+            raw_hex: "00613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x01 starting a dictionary key",
+            raw_hex: "01613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x02 starting a dictionary key",
+            raw_hex: "02613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x03 starting a dictionary key",
+            raw_hex: "03613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x04 starting a dictionary key",
+            raw_hex: "04613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x05 starting a dictionary key",
+            raw_hex: "05613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x06 starting a dictionary key",
+            raw_hex: "06613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x07 starting a dictionary key",
+            raw_hex: "07613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x08 starting a dictionary key",
+            raw_hex: "08613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x09 starting a dictionary key",
+            raw_hex: "09613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x0a starting a dictionary key",
+            raw_hex: "0a613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x0b starting a dictionary key",
+            raw_hex: "0b613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x0c starting a dictionary key",
+            raw_hex: "0c613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x0d starting a dictionary key",
+            raw_hex: "0d613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x0e starting a dictionary key",
+            raw_hex: "0e613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x0f starting a dictionary key",
+            raw_hex: "0f613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x10 starting a dictionary key",
+            raw_hex: "10613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x11 starting a dictionary key",
+            raw_hex: "11613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x12 starting a dictionary key",
+            raw_hex: "12613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x13 starting a dictionary key",
+            raw_hex: "13613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x14 starting a dictionary key",
+            raw_hex: "14613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x15 starting a dictionary key",
+            raw_hex: "15613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x16 starting a dictionary key",
+            raw_hex: "16613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x17 starting a dictionary key",
+            raw_hex: "17613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x18 starting a dictionary key",
+            raw_hex: "18613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x19 starting a dictionary key",
+            raw_hex: "19613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x1a starting a dictionary key",
+            raw_hex: "1a613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x1b starting a dictionary key",
+            raw_hex: "1b613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x1c starting a dictionary key",
+            raw_hex: "1c613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x1d starting a dictionary key",
+            raw_hex: "1d613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x1e starting a dictionary key",
+            raw_hex: "1e613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x1f starting a dictionary key",
+            raw_hex: "1f613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x20 starting a dictionary key",
+            raw_hex: "20613d31",
+            must_fail: false,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x21 starting a dictionary key",
+            raw_hex: "21613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x22 starting a dictionary key",
+            raw_hex: "22613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x23 starting a dictionary key",
+            raw_hex: "23613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x24 starting a dictionary key",
+            raw_hex: "24613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x25 starting a dictionary key",
+            raw_hex: "25613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x26 starting a dictionary key",
+            raw_hex: "26613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x27 starting a dictionary key",
+            raw_hex: "27613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x28 starting a dictionary key",
+            raw_hex: "28613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x29 starting a dictionary key",
+            raw_hex: "29613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x2a starting a dictionary key",
+            raw_hex: "2a613d31",
+            must_fail: false,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x2b starting a dictionary key",
+            raw_hex: "2b613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x2c starting a dictionary key",
+            raw_hex: "2c613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x2d starting a dictionary key",
+            raw_hex: "2d613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x2e starting a dictionary key",
+            raw_hex: "2e613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x2f starting a dictionary key",
+            raw_hex: "2f613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x30 starting a dictionary key",
+            raw_hex: "30613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x31 starting a dictionary key",
+            raw_hex: "31613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x32 starting a dictionary key",
+            raw_hex: "32613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x33 starting a dictionary key",
+            raw_hex: "33613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x34 starting a dictionary key",
+            raw_hex: "34613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x35 starting a dictionary key",
+            raw_hex: "35613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x36 starting a dictionary key",
+            raw_hex: "36613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x37 starting a dictionary key",
+            raw_hex: "37613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x38 starting a dictionary key",
+            raw_hex: "38613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x39 starting a dictionary key",
+            raw_hex: "39613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x3a starting a dictionary key",
+            raw_hex: "3a613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x3b starting a dictionary key",
+            raw_hex: "3b613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x3c starting a dictionary key",
+            raw_hex: "3c613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x3d starting a dictionary key",
+            raw_hex: "3d613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x3e starting a dictionary key",
+            raw_hex: "3e613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x3f starting a dictionary key",
+            raw_hex: "3f613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x40 starting a dictionary key",
+            raw_hex: "40613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x41 starting a dictionary key",
+            raw_hex: "41613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x42 starting a dictionary key",
+            raw_hex: "42613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x43 starting a dictionary key",
+            raw_hex: "43613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x44 starting a dictionary key",
+            raw_hex: "44613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x45 starting a dictionary key",
+            raw_hex: "45613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x46 starting a dictionary key",
+            raw_hex: "46613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x47 starting a dictionary key",
+            raw_hex: "47613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x48 starting a dictionary key",
+            raw_hex: "48613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x49 starting a dictionary key",
+            raw_hex: "49613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x4a starting a dictionary key",
+            raw_hex: "4a613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x4b starting a dictionary key",
+            raw_hex: "4b613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x4c starting a dictionary key",
+            raw_hex: "4c613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x4d starting a dictionary key",
+            raw_hex: "4d613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x4e starting a dictionary key",
+            raw_hex: "4e613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x4f starting a dictionary key",
+            raw_hex: "4f613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x50 starting a dictionary key",
+            raw_hex: "50613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x51 starting a dictionary key",
+            raw_hex: "51613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x52 starting a dictionary key",
+            raw_hex: "52613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x53 starting a dictionary key",
+            raw_hex: "53613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x54 starting a dictionary key",
+            raw_hex: "54613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x55 starting a dictionary key",
+            raw_hex: "55613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x56 starting a dictionary key",
+            raw_hex: "56613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x57 starting a dictionary key",
+            raw_hex: "57613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x58 starting a dictionary key",
+            raw_hex: "58613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x59 starting a dictionary key",
+            raw_hex: "59613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x5a starting a dictionary key",
+            raw_hex: "5a613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x5b starting a dictionary key",
+            raw_hex: "5b613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x5c starting a dictionary key",
+            raw_hex: "5c613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x5d starting a dictionary key",
+            raw_hex: "5d613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x5e starting a dictionary key",
+            raw_hex: "5e613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x5f starting a dictionary key",
+            raw_hex: "5f613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x60 starting a dictionary key",
+            raw_hex: "60613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x61 starting a dictionary key",
+            raw_hex: "61613d31",
+            must_fail: false,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x62 starting a dictionary key",
+            raw_hex: "62613d31",
+            must_fail: false,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x63 starting a dictionary key",
+            raw_hex: "63613d31",
+            must_fail: false,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x64 starting a dictionary key",
+            raw_hex: "64613d31",
+            must_fail: false,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x65 starting a dictionary key",
+            raw_hex: "65613d31",
+            must_fail: false,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x66 starting a dictionary key",
+            raw_hex: "66613d31",
+            must_fail: false,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x67 starting a dictionary key",
+            raw_hex: "67613d31",
+            must_fail: false,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x68 starting a dictionary key",
+            raw_hex: "68613d31",
+            must_fail: false,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x69 starting a dictionary key",
+            raw_hex: "69613d31",
+            must_fail: false,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x6a starting a dictionary key",
+            raw_hex: "6a613d31",
+            must_fail: false,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x6b starting a dictionary key",
+            raw_hex: "6b613d31",
+            must_fail: false,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x6c starting a dictionary key",
+            raw_hex: "6c613d31",
+            must_fail: false,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x6d starting a dictionary key",
+            raw_hex: "6d613d31",
+            must_fail: false,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x6e starting a dictionary key",
+            raw_hex: "6e613d31",
+            must_fail: false,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x6f starting a dictionary key",
+            raw_hex: "6f613d31",
+            must_fail: false,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x70 starting a dictionary key",
+            raw_hex: "70613d31",
+            must_fail: false,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x71 starting a dictionary key",
+            raw_hex: "71613d31",
+            must_fail: false,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x72 starting a dictionary key",
+            raw_hex: "72613d31",
+            must_fail: false,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x73 starting a dictionary key",
+            raw_hex: "73613d31",
+            must_fail: false,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x74 starting a dictionary key",
+            raw_hex: "74613d31",
+            must_fail: false,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x75 starting a dictionary key",
+            raw_hex: "75613d31",
+            must_fail: false,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x76 starting a dictionary key",
+            raw_hex: "76613d31",
+            must_fail: false,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x77 starting a dictionary key",
+            raw_hex: "77613d31",
+            must_fail: false,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x78 starting a dictionary key",
+            raw_hex: "78613d31",
+            must_fail: false,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x79 starting a dictionary key",
+            raw_hex: "79613d31",
+            must_fail: false,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x7a starting a dictionary key",
+            raw_hex: "7a613d31",
+            must_fail: false,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x7b starting a dictionary key",
+            raw_hex: "7b613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x7c starting a dictionary key",
+            raw_hex: "7c613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x7d starting a dictionary key",
+            raw_hex: "7d613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x7e starting a dictionary key",
+            raw_hex: "7e613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "key-generated.json:0x7f starting a dictionary key",
+            raw_hex: "7f613d31",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "large-generated.json:large dictionary",
+            raw_hex: "61303d312c2061313d312c2061323d312c2061333d312c2061343d312c2061353d312c2061363d312c2061373d312c2061383d312c2061393d312c206131303d312c206131313d312c206131323d312c206131333d312c206131343d312c206131353d312c206131363d312c206131373d312c206131383d312c206131393d312c206132303d312c206132313d312c206132323d312c206132333d312c206132343d312c206132353d312c206132363d312c206132373d312c206132383d312c206132393d312c206133303d312c206133313d312c206133323d312c206133333d312c206133343d312c206133353d312c206133363d312c206133373d312c206133383d312c206133393d312c206134303d312c206134313d312c206134323d312c206134333d312c206134343d312c206134353d312c206134363d312c206134373d312c206134383d312c206134393d312c206135303d312c206135313d312c206135323d312c206135333d312c206135343d312c206135353d312c206135363d312c206135373d312c206135383d312c206135393d312c206136303d312c206136313d312c206136323d312c206136333d312c206136343d312c206136353d312c206136363d312c206136373d312c206136383d312c206136393d312c206137303d312c206137313d312c206137323d312c206137333d312c206137343d312c206137353d312c206137363d312c206137373d312c206137383d312c206137393d312c206138303d312c206138313d312c206138323d312c206138333d312c206138343d312c206138353d312c206138363d312c206138373d312c206138383d312c206138393d312c206139303d312c206139313d312c206139323d312c206139333d312c206139343d312c206139353d312c206139363d312c206139373d312c206139383d312c206139393d312c20613130303d312c20613130313d312c20613130323d312c20613130333d312c20613130343d312c20613130353d312c20613130363d312c20613130373d312c20613130383d312c20613130393d312c20613131303d312c20613131313d312c20613131323d312c20613131333d312c20613131343d312c20613131353d312c20613131363d312c20613131373d312c20613131383d312c20613131393d312c20613132303d312c20613132313d312c20613132323d312c20613132333d312c20613132343d312c20613132353d312c20613132363d312c20613132373d312c20613132383d312c20613132393d312c20613133303d312c20613133313d312c20613133323d312c20613133333d312c20613133343d312c20613133353d312c20613133363d312c20613133373d312c20613133383d312c20613133393d312c20613134303d312c20613134313d312c20613134323d312c20613134333d312c20613134343d312c20613134353d312c20613134363d312c20613134373d312c20613134383d312c20613134393d312c20613135303d312c20613135313d312c20613135323d312c20613135333d312c20613135343d312c20613135353d312c20613135363d312c20613135373d312c20613135383d312c20613135393d312c20613136303d312c20613136313d312c20613136323d312c20613136333d312c20613136343d312c20613136353d312c20613136363d312c20613136373d312c20613136383d312c20613136393d312c20613137303d312c20613137313d312c20613137323d312c20613137333d312c20613137343d312c20613137353d312c20613137363d312c20613137373d312c20613137383d312c20613137393d312c20613138303d312c20613138313d312c20613138323d312c20613138333d312c20613138343d312c20613138353d312c20613138363d312c20613138373d312c20613138383d312c20613138393d312c20613139303d312c20613139313d312c20613139323d312c20613139333d312c20613139343d312c20613139353d312c20613139363d312c20613139373d312c20613139383d312c20613139393d312c20613230303d312c20613230313d312c20613230323d312c20613230333d312c20613230343d312c20613230353d312c20613230363d312c20613230373d312c20613230383d312c20613230393d312c20613231303d312c20613231313d312c20613231323d312c20613231333d312c20613231343d312c20613231353d312c20613231363d312c20613231373d312c20613231383d312c20613231393d312c20613232303d312c20613232313d312c20613232323d312c20613232333d312c20613232343d312c20613232353d312c20613232363d312c20613232373d312c20613232383d312c20613232393d312c20613233303d312c20613233313d312c20613233323d312c20613233333d312c20613233343d312c20613233353d312c20613233363d312c20613233373d312c20613233383d312c20613233393d312c20613234303d312c20613234313d312c20613234323d312c20613234333d312c20613234343d312c20613234353d312c20613234363d312c20613234373d312c20613234383d312c20613234393d312c20613235303d312c20613235313d312c20613235323d312c20613235333d312c20613235343d312c20613235353d312c20613235363d312c20613235373d312c20613235383d312c20613235393d312c20613236303d312c20613236313d312c20613236323d312c20613236333d312c20613236343d312c20613236353d312c20613236363d312c20613236373d312c20613236383d312c20613236393d312c20613237303d312c20613237313d312c20613237323d312c20613237333d312c20613237343d312c20613237353d312c20613237363d312c20613237373d312c20613237383d312c20613237393d312c20613238303d312c20613238313d312c20613238323d312c20613238333d312c20613238343d312c20613238353d312c20613238363d312c20613238373d312c20613238383d312c20613238393d312c20613239303d312c20613239313d312c20613239323d312c20613239333d312c20613239343d312c20613239353d312c20613239363d312c20613239373d312c20613239383d312c20613239393d312c20613330303d312c20613330313d312c20613330323d312c20613330333d312c20613330343d312c20613330353d312c20613330363d312c20613330373d312c20613330383d312c20613330393d312c20613331303d312c20613331313d312c20613331323d312c20613331333d312c20613331343d312c20613331353d312c20613331363d312c20613331373d312c20613331383d312c20613331393d312c20613332303d312c20613332313d312c20613332323d312c20613332333d312c20613332343d312c20613332353d312c20613332363d312c20613332373d312c20613332383d312c20613332393d312c20613333303d312c20613333313d312c20613333323d312c20613333333d312c20613333343d312c20613333353d312c20613333363d312c20613333373d312c20613333383d312c20613333393d312c20613334303d312c20613334313d312c20613334323d312c20613334333d312c20613334343d312c20613334353d312c20613334363d312c20613334373d312c20613334383d312c20613334393d312c20613335303d312c20613335313d312c20613335323d312c20613335333d312c20613335343d312c20613335353d312c20613335363d312c20613335373d312c20613335383d312c20613335393d312c20613336303d312c20613336313d312c20613336323d312c20613336333d312c20613336343d312c20613336353d312c20613336363d312c20613336373d312c20613336383d312c20613336393d312c20613337303d312c20613337313d312c20613337323d312c20613337333d312c20613337343d312c20613337353d312c20613337363d312c20613337373d312c20613337383d312c20613337393d312c20613338303d312c20613338313d312c20613338323d312c20613338333d312c20613338343d312c20613338353d312c20613338363d312c20613338373d312c20613338383d312c20613338393d312c20613339303d312c20613339313d312c20613339323d312c20613339333d312c20613339343d312c20613339353d312c20613339363d312c20613339373d312c20613339383d312c20613339393d312c20613430303d312c20613430313d312c20613430323d312c20613430333d312c20613430343d312c20613430353d312c20613430363d312c20613430373d312c20613430383d312c20613430393d312c20613431303d312c20613431313d312c20613431323d312c20613431333d312c20613431343d312c20613431353d312c20613431363d312c20613431373d312c20613431383d312c20613431393d312c20613432303d312c20613432313d312c20613432323d312c20613432333d312c20613432343d312c20613432353d312c20613432363d312c20613432373d312c20613432383d312c20613432393d312c20613433303d312c20613433313d312c20613433323d312c20613433333d312c20613433343d312c20613433353d312c20613433363d312c20613433373d312c20613433383d312c20613433393d312c20613434303d312c20613434313d312c20613434323d312c20613434333d312c20613434343d312c20613434353d312c20613434363d312c20613434373d312c20613434383d312c20613434393d312c20613435303d312c20613435313d312c20613435323d312c20613435333d312c20613435343d312c20613435353d312c20613435363d312c20613435373d312c20613435383d312c20613435393d312c20613436303d312c20613436313d312c20613436323d312c20613436333d312c20613436343d312c20613436353d312c20613436363d312c20613436373d312c20613436383d312c20613436393d312c20613437303d312c20613437313d312c20613437323d312c20613437333d312c20613437343d312c20613437353d312c20613437363d312c20613437373d312c20613437383d312c20613437393d312c20613438303d312c20613438313d312c20613438323d312c20613438333d312c20613438343d312c20613438353d312c20613438363d312c20613438373d312c20613438383d312c20613438393d312c20613439303d312c20613439313d312c20613439323d312c20613439333d312c20613439343d312c20613439353d312c20613439363d312c20613439373d312c20613439383d312c20613439393d312c20613530303d312c20613530313d312c20613530323d312c20613530333d312c20613530343d312c20613530353d312c20613530363d312c20613530373d312c20613530383d312c20613530393d312c20613531303d312c20613531313d312c20613531323d312c20613531333d312c20613531343d312c20613531353d312c20613531363d312c20613531373d312c20613531383d312c20613531393d312c20613532303d312c20613532313d312c20613532323d312c20613532333d312c20613532343d312c20613532353d312c20613532363d312c20613532373d312c20613532383d312c20613532393d312c20613533303d312c20613533313d312c20613533323d312c20613533333d312c20613533343d312c20613533353d312c20613533363d312c20613533373d312c20613533383d312c20613533393d312c20613534303d312c20613534313d312c20613534323d312c20613534333d312c20613534343d312c20613534353d312c20613534363d312c20613534373d312c20613534383d312c20613534393d312c20613535303d312c20613535313d312c20613535323d312c20613535333d312c20613535343d312c20613535353d312c20613535363d312c20613535373d312c20613535383d312c20613535393d312c20613536303d312c20613536313d312c20613536323d312c20613536333d312c20613536343d312c20613536353d312c20613536363d312c20613536373d312c20613536383d312c20613536393d312c20613537303d312c20613537313d312c20613537323d312c20613537333d312c20613537343d312c20613537353d312c20613537363d312c20613537373d312c20613537383d312c20613537393d312c20613538303d312c20613538313d312c20613538323d312c20613538333d312c20613538343d312c20613538353d312c20613538363d312c20613538373d312c20613538383d312c20613538393d312c20613539303d312c20613539313d312c20613539323d312c20613539333d312c20613539343d312c20613539353d312c20613539363d312c20613539373d312c20613539383d312c20613539393d312c20613630303d312c20613630313d312c20613630323d312c20613630333d312c20613630343d312c20613630353d312c20613630363d312c20613630373d312c20613630383d312c20613630393d312c20613631303d312c20613631313d312c20613631323d312c20613631333d312c20613631343d312c20613631353d312c20613631363d312c20613631373d312c20613631383d312c20613631393d312c20613632303d312c20613632313d312c20613632323d312c20613632333d312c20613632343d312c20613632353d312c20613632363d312c20613632373d312c20613632383d312c20613632393d312c20613633303d312c20613633313d312c20613633323d312c20613633333d312c20613633343d312c20613633353d312c20613633363d312c20613633373d312c20613633383d312c20613633393d312c20613634303d312c20613634313d312c20613634323d312c20613634333d312c20613634343d312c20613634353d312c20613634363d312c20613634373d312c20613634383d312c20613634393d312c20613635303d312c20613635313d312c20613635323d312c20613635333d312c20613635343d312c20613635353d312c20613635363d312c20613635373d312c20613635383d312c20613635393d312c20613636303d312c20613636313d312c20613636323d312c20613636333d312c20613636343d312c20613636353d312c20613636363d312c20613636373d312c20613636383d312c20613636393d312c20613637303d312c20613637313d312c20613637323d312c20613637333d312c20613637343d312c20613637353d312c20613637363d312c20613637373d312c20613637383d312c20613637393d312c20613638303d312c20613638313d312c20613638323d312c20613638333d312c20613638343d312c20613638353d312c20613638363d312c20613638373d312c20613638383d312c20613638393d312c20613639303d312c20613639313d312c20613639323d312c20613639333d312c20613639343d312c20613639353d312c20613639363d312c20613639373d312c20613639383d312c20613639393d312c20613730303d312c20613730313d312c20613730323d312c20613730333d312c20613730343d312c20613730353d312c20613730363d312c20613730373d312c20613730383d312c20613730393d312c20613731303d312c20613731313d312c20613731323d312c20613731333d312c20613731343d312c20613731353d312c20613731363d312c20613731373d312c20613731383d312c20613731393d312c20613732303d312c20613732313d312c20613732323d312c20613732333d312c20613732343d312c20613732353d312c20613732363d312c20613732373d312c20613732383d312c20613732393d312c20613733303d312c20613733313d312c20613733323d312c20613733333d312c20613733343d312c20613733353d312c20613733363d312c20613733373d312c20613733383d312c20613733393d312c20613734303d312c20613734313d312c20613734323d312c20613734333d312c20613734343d312c20613734353d312c20613734363d312c20613734373d312c20613734383d312c20613734393d312c20613735303d312c20613735313d312c20613735323d312c20613735333d312c20613735343d312c20613735353d312c20613735363d312c20613735373d312c20613735383d312c20613735393d312c20613736303d312c20613736313d312c20613736323d312c20613736333d312c20613736343d312c20613736353d312c20613736363d312c20613736373d312c20613736383d312c20613736393d312c20613737303d312c20613737313d312c20613737323d312c20613737333d312c20613737343d312c20613737353d312c20613737363d312c20613737373d312c20613737383d312c20613737393d312c20613738303d312c20613738313d312c20613738323d312c20613738333d312c20613738343d312c20613738353d312c20613738363d312c20613738373d312c20613738383d312c20613738393d312c20613739303d312c20613739313d312c20613739323d312c20613739333d312c20613739343d312c20613739353d312c20613739363d312c20613739373d312c20613739383d312c20613739393d312c20613830303d312c20613830313d312c20613830323d312c20613830333d312c20613830343d312c20613830353d312c20613830363d312c20613830373d312c20613830383d312c20613830393d312c20613831303d312c20613831313d312c20613831323d312c20613831333d312c20613831343d312c20613831353d312c20613831363d312c20613831373d312c20613831383d312c20613831393d312c20613832303d312c20613832313d312c20613832323d312c20613832333d312c20613832343d312c20613832353d312c20613832363d312c20613832373d312c20613832383d312c20613832393d312c20613833303d312c20613833313d312c20613833323d312c20613833333d312c20613833343d312c20613833353d312c20613833363d312c20613833373d312c20613833383d312c20613833393d312c20613834303d312c20613834313d312c20613834323d312c20613834333d312c20613834343d312c20613834353d312c20613834363d312c20613834373d312c20613834383d312c20613834393d312c20613835303d312c20613835313d312c20613835323d312c20613835333d312c20613835343d312c20613835353d312c20613835363d312c20613835373d312c20613835383d312c20613835393d312c20613836303d312c20613836313d312c20613836323d312c20613836333d312c20613836343d312c20613836353d312c20613836363d312c20613836373d312c20613836383d312c20613836393d312c20613837303d312c20613837313d312c20613837323d312c20613837333d312c20613837343d312c20613837353d312c20613837363d312c20613837373d312c20613837383d312c20613837393d312c20613838303d312c20613838313d312c20613838323d312c20613838333d312c20613838343d312c20613838353d312c20613838363d312c20613838373d312c20613838383d312c20613838393d312c20613839303d312c20613839313d312c20613839323d312c20613839333d312c20613839343d312c20613839353d312c20613839363d312c20613839373d312c20613839383d312c20613839393d312c20613930303d312c20613930313d312c20613930323d312c20613930333d312c20613930343d312c20613930353d312c20613930363d312c20613930373d312c20613930383d312c20613930393d312c20613931303d312c20613931313d312c20613931323d312c20613931333d312c20613931343d312c20613931353d312c20613931363d312c20613931373d312c20613931383d312c20613931393d312c20613932303d312c20613932313d312c20613932323d312c20613932333d312c20613932343d312c20613932353d312c20613932363d312c20613932373d312c20613932383d312c20613932393d312c20613933303d312c20613933313d312c20613933323d312c20613933333d312c20613933343d312c20613933353d312c20613933363d312c20613933373d312c20613933383d312c20613933393d312c20613934303d312c20613934313d312c20613934323d312c20613934333d312c20613934343d312c20613934353d312c20613934363d312c20613934373d312c20613934383d312c20613934393d312c20613935303d312c20613935313d312c20613935323d312c20613935333d312c20613935343d312c20613935353d312c20613935363d312c20613935373d312c20613935383d312c20613935393d312c20613936303d312c20613936313d312c20613936323d312c20613936333d312c20613936343d312c20613936353d312c20613936363d312c20613936373d312c20613936383d312c20613936393d312c20613937303d312c20613937313d312c20613937323d312c20613937333d312c20613937343d312c20613937353d312c20613937363d312c20613937373d312c20613937383d312c20613937393d312c20613938303d312c20613938313d312c20613938323d312c20613938333d312c20613938343d312c20613938353d312c20613938363d312c20613938373d312c20613938383d312c20613938393d312c20613939303d312c20613939313d312c20613939323d312c20613939333d312c20613939343d312c20613939353d312c20613939363d312c20613939373d312c20613939383d312c20613939393d312c2061313030303d312c2061313030313d312c2061313030323d312c2061313030333d312c2061313030343d312c2061313030353d312c2061313030363d312c2061313030373d312c2061313030383d312c2061313030393d312c2061313031303d312c2061313031313d312c2061313031323d312c2061313031333d312c2061313031343d312c2061313031353d312c2061313031363d312c2061313031373d312c2061313031383d312c2061313031393d312c2061313032303d312c2061313032313d312c2061313032323d312c2061313032333d31",
+            must_fail: false,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "large-generated.json:large dictionary key",
+            raw_hex: "616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161613d31",
+            must_fail: false,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "param-dict.json:basic parameterised dict",
+            raw_hex: "6162633d3132333b613d313b623d322c206465663d3435362c206768693d3738393b713d393b723d222b7722",
+            must_fail: false,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "param-dict.json:single item parameterised dict",
+            raw_hex: "613d623b20713d312e30",
+            must_fail: false,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "param-dict.json:list item parameterised dictionary",
+            raw_hex: "613d28312032293b20713d312e30",
+            must_fail: false,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "param-dict.json:missing parameter value parameterised dict",
+            raw_hex: "613d333b633b643d35",
+            must_fail: false,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "param-dict.json:terminal missing parameter value parameterised dict",
+            raw_hex: "613d333b633d353b64",
+            must_fail: false,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "param-dict.json:no whitespace parameterised dict",
+            raw_hex: "613d623b633d312c643d653b663d32",
+            must_fail: false,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "param-dict.json:whitespace before = parameterised dict",
+            raw_hex: "613d623b71203d302e35",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "param-dict.json:whitespace after = parameterised dict",
+            raw_hex: "613d623b713d20302e35",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "param-dict.json:whitespace before ; parameterised dict",
+            raw_hex: "613d62203b713d302e35",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "param-dict.json:whitespace after ; parameterised dict",
+            raw_hex: "613d623b20713d302e35",
+            must_fail: false,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "param-dict.json:extra whitespace parameterised dict",
+            raw_hex: "613d623b2020633d3120202c2020643d653b20663d323b20673d33",
+            must_fail: false,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "param-dict.json:two lines parameterised list",
+            raw_hex: "613d623b633d312c20643d653b663d32",
+            must_fail: false,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "param-dict.json:trailing comma parameterised list",
+            raw_hex: "613d623b20713d312e302c",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "param-dict.json:empty item parameterised list",
+            raw_hex: "613d623b20713d312e302c2c633d64",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "param-dict.json:dictionary parameter value with thirteen integer digits and no fractional digits",
+            raw_hex: "613b623d313131313131313131313131312e",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    rows
+}
