@@ -286,301 +286,40 @@ const HUFFMAN_CODES: Inline[
     (1073741823, 30),
 ]
 
-/// Symbols in canonical order: by code length, then by symbol.
-const HUFFMAN_SYMBOLS: Inline[
-    u16,
-    257,
-] = [
-    48,
-    49,
-    50,
-    97,
-    99,
-    101,
-    105,
-    111,
-    115,
-    116,
-    32,
-    37,
-    45,
-    46,
-    47,
-    51,
-    52,
-    53,
-    54,
-    55,
-    56,
-    57,
-    61,
-    65,
-    95,
-    98,
-    100,
-    102,
-    103,
-    104,
-    108,
-    109,
-    110,
-    112,
-    114,
-    117,
-    58,
-    66,
-    67,
-    68,
-    69,
-    70,
-    71,
-    72,
-    73,
-    74,
-    75,
-    76,
-    77,
-    78,
-    79,
-    80,
-    81,
-    82,
-    83,
-    84,
-    85,
-    86,
-    87,
-    89,
-    106,
-    107,
-    113,
-    118,
-    119,
-    120,
-    121,
-    122,
-    38,
-    42,
-    44,
-    59,
-    88,
-    90,
-    33,
-    34,
-    40,
-    41,
-    63,
-    39,
-    43,
-    124,
-    35,
-    62,
-    0,
-    36,
-    64,
-    91,
-    93,
-    126,
-    94,
-    125,
-    60,
-    96,
-    123,
-    92,
-    195,
-    208,
-    128,
-    130,
-    131,
-    162,
-    184,
-    194,
-    224,
-    226,
-    153,
-    161,
-    167,
-    172,
-    176,
-    177,
-    179,
-    209,
-    216,
-    217,
-    227,
-    229,
-    230,
-    129,
-    132,
-    133,
-    134,
-    136,
-    146,
-    154,
-    156,
-    160,
-    163,
-    164,
-    169,
-    170,
-    173,
-    178,
-    181,
-    185,
-    186,
-    187,
-    189,
-    190,
-    196,
-    198,
-    228,
-    232,
-    233,
-    1,
-    135,
-    137,
-    138,
-    139,
-    140,
-    141,
-    143,
-    147,
-    149,
-    150,
-    151,
-    152,
-    155,
-    157,
-    158,
-    165,
-    166,
-    168,
-    174,
-    175,
-    180,
-    182,
-    183,
-    188,
-    191,
-    197,
-    231,
-    239,
-    9,
-    142,
-    144,
-    145,
-    148,
-    159,
-    171,
-    206,
-    215,
-    225,
-    236,
-    237,
-    199,
-    207,
-    234,
-    235,
-    192,
-    193,
-    200,
-    201,
-    202,
-    205,
-    210,
-    213,
-    218,
-    219,
-    238,
-    240,
-    242,
-    243,
-    255,
-    203,
-    204,
-    211,
-    212,
-    214,
-    221,
-    222,
-    223,
-    241,
-    244,
-    245,
-    246,
-    247,
-    248,
-    250,
-    251,
-    252,
-    253,
-    254,
-    2,
-    3,
-    4,
-    5,
-    6,
-    7,
-    8,
-    11,
-    12,
-    14,
-    15,
-    16,
-    17,
-    18,
-    19,
-    20,
-    21,
-    23,
-    24,
-    25,
-    26,
-    27,
-    28,
-    29,
-    30,
-    31,
-    127,
-    220,
-    249,
-    10,
-    13,
-    22,
-    256,
-]
+/// For the next 8 bits, symbol * 16 + code length as 16 bits, little-endian; 0 when the code is
+/// longer than 8 bits. A byte string compiles faster than an array of numbers.
+const SHORT_CODES: FrozenBytes =
+    b"\x05\x03\x05\x03\x05\x03\x05\x03\x05\x03\x05\x03\x05\x03\x05\x03\x15\x03\x15\x03\x15\x03\x15\x03\x15\x03\x15\x03\x15\x03\x15\x03\x25\x03\x25\x03\x25\x03\x25\x03\x25\x03\x25\x03\x25\x03\x25\x03\x15\x06\x15\x06\x15\x06\x15\x06\x15\x06\x15\x06\x15\x06\x15\x06\x35\x06\x35\x06\x35\x06\x35\x06\x35\x06\x35\x06\x35\x06\x35\x06\x55\x06\x55\x06\x55\x06\x55\x06\x55\x06\x55\x06\x55\x06\x55\x06\x95\x06\x95\x06\x95\x06\x95\x06\x95\x06\x95\x06\x95\x06\x95\x06\xf5\x06\xf5\x06\xf5\x06\xf5\x06\xf5\x06\xf5\x06\xf5\x06\xf5\x06\x35\x07\x35\x07\x35\x07\x35\x07\x35\x07\x35\x07\x35\x07\x35\x07\x45\x07\x45\x07\x45\x07\x45\x07\x45\x07\x45\x07\x45\x07\x45\x07\x06\x02\x06\x02\x06\x02\x06\x02\x56\x02\x56\x02\x56\x02\x56\x02\xd6\x02\xd6\x02\xd6\x02\xd6\x02\xe6\x02\xe6\x02\xe6\x02\xe6\x02\xf6\x02\xf6\x02\xf6\x02\xf6\x02\x36\x03\x36\x03\x36\x03\x36\x03\x46\x03\x46\x03\x46\x03\x46\x03\x56\x03\x56\x03\x56\x03\x56\x03\x66\x03\x66\x03\x66\x03\x66\x03\x76\x03\x76\x03\x76\x03\x76\x03\x86\x03\x86\x03\x86\x03\x86\x03\x96\x03\x96\x03\x96\x03\x96\x03\xd6\x03\xd6\x03\xd6\x03\xd6\x03\x16\x04\x16\x04\x16\x04\x16\x04\xf6\x05\xf6\x05\xf6\x05\xf6\x05\x26\x06\x26\x06\x26\x06\x26\x06\x46\x06\x46\x06\x46\x06\x46\x06\x66\x06\x66\x06\x66\x06\x66\x06\x76\x06\x76\x06\x76\x06\x76\x06\x86\x06\x86\x06\x86\x06\x86\x06\xc6\x06\xc6\x06\xc6\x06\xc6\x06\xd6\x06\xd6\x06\xd6\x06\xd6\x06\xe6\x06\xe6\x06\xe6\x06\xe6\x06\x06\x07\x06\x07\x06\x07\x06\x07\x26\x07\x26\x07\x26\x07\x26\x07\x56\x07\x56\x07\x56\x07\x56\x07\xa7\x03\xa7\x03\x27\x04\x27\x04\x37\x04\x37\x04\x47\x04\x47\x04\x57\x04\x57\x04\x67\x04\x67\x04\x77\x04\x77\x04\x87\x04\x87\x04\x97\x04\x97\x04\xa7\x04\xa7\x04\xb7\x04\xb7\x04\xc7\x04\xc7\x04\xd7\x04\xd7\x04\xe7\x04\xe7\x04\xf7\x04\xf7\x04\x07\x05\x07\x05\x17\x05\x17\x05\x27\x05\x27\x05\x37\x05\x37\x05\x47\x05\x47\x05\x57\x05\x57\x05\x67\x05\x67\x05\x77\x05\x77\x05\x97\x05\x97\x05\xa7\x06\xa7\x06\xb7\x06\xb7\x06\x17\x07\x17\x07\x67\x07\x67\x07\x77\x07\x77\x07\x87\x07\x87\x07\x97\x07\x97\x07\xa7\x07\xa7\x07\x68\x02\xa8\x02\xc8\x02\xb8\x03\x88\x05\xa8\x05\x00\x00\x00\x00"
 
-/// For code lengths 5 to 30: (first code, index into HUFFMAN_SYMBOLS, count); count 0 when unused.
-const HUFFMAN_LENGTHS: Inline[
-    (u32, u16, u16),
-    26,
+/// Symbols with codes longer than 8 bits, by code length and then code, without EOS.
+const LONG_SYMBOLS: FrozenBytes =
+    b"\x21\x22\x28\x29\x3f\x27\x2b\x7c\x23\x3e\x00\x24\x40\x5b\x5d\x7e\x5e\x7d\x3c\x60\x7b\x5c\xc3\xd0\x80\x82\x83\xa2\xb8\xc2\xe0\xe2\x99\xa1\xa7\xac\xb0\xb1\xb3\xd1\xd8\xd9\xe3\xe5\xe6\x81\x84\x85\x86\x88\x92\x9a\x9c\xa0\xa3\xa4\xa9\xaa\xad\xb2\xb5\xb9\xba\xbb\xbd\xbe\xc4\xc6\xe4\xe8\xe9\x01\x87\x89\x8a\x8b\x8c\x8d\x8f\x93\x95\x96\x97\x98\x9b\x9d\x9e\xa5\xa6\xa8\xae\xaf\xb4\xb6\xb7\xbc\xbf\xc5\xe7\xef\x09\x8e\x90\x91\x94\x9f\xab\xce\xd7\xe1\xec\xed\xc7\xcf\xea\xeb\xc0\xc1\xc8\xc9\xca\xcd\xd2\xd5\xda\xdb\xee\xf0\xf2\xf3\xff\xcb\xcc\xd3\xd4\xd6\xdd\xde\xdf\xf1\xf4\xf5\xf6\xf7\xf8\xfa\xfb\xfc\xfd\xfe\x02\x03\x04\x05\x06\x07\x08\x0b\x0c\x0e\x0f\x10\x11\x12\x13\x14\x15\x17\x18\x19\x1a\x1b\x1c\x1d\x1e\x1f\x7f\xdc\xf9\x0a\x0d\x16"
+
+/// For code lengths 10 to 28: (first code, index into LONG_SYMBOLS, count); count 0 when unused.
+/// Only the last three symbols and EOS have longer codes, of 30 bits.
+const LONG_LENGTHS: Inline[
+    (u32, u8, u8),
+    19,
 ] = [
-    (0, 0, 10),
-    (20, 10, 26),
-    (92, 36, 32),
-    (248, 68, 6),
-    (0, 0, 0),
-    (1016, 74, 5),
-    (2042, 79, 3),
-    (4090, 82, 2),
-    (8184, 84, 6),
-    (16380, 90, 2),
-    (32764, 92, 3),
+    (1016, 0, 5),
+    (2042, 5, 3),
+    (4090, 8, 2),
+    (8184, 10, 6),
+    (16380, 16, 2),
+    (32764, 18, 3),
     (0, 0, 0),
     (0, 0, 0),
     (0, 0, 0),
-    (524272, 95, 3),
-    (1048550, 98, 8),
-    (2097116, 106, 13),
-    (4194258, 119, 26),
-    (8388568, 145, 29),
-    (16777194, 174, 12),
-    (33554412, 186, 4),
-    (67108832, 190, 15),
-    (134217694, 205, 19),
-    (268435426, 224, 29),
-    (0, 0, 0),
-    (1073741820, 253, 4),
+    (524272, 21, 3),
+    (1048550, 24, 8),
+    (2097116, 32, 13),
+    (4194258, 45, 26),
+    (8388568, 71, 29),
+    (16777194, 100, 12),
+    (33554412, 112, 4),
+    (67108832, 116, 15),
+    (134217694, 131, 19),
+    (268435426, 150, 29),
 ]
 
 /// Reads an RFC 7541 §5.1 integer from input[at..end). The prefix occupies the low bits of
@@ -682,11 +421,30 @@ pub fn huffman_encode(s: Bytes, mut out: Bytes) {
     }
 }
 
+/// The symbol and length of the code longer than 8 bits at the top of w.
+fn long_code(w: u64) -> (u64, u64) noalloc {
+    for len in 10u64 .. 29 {
+        let (first, index, count) = LONG_LENGTHS[len - 10]
+        let code = w >> (64 - len)
+        let f: u64 = int.widen(first)
+        let c: u64 = int.widen(count)
+        if code < f + c {
+            let i: u64 = int.widen(index)
+            return (int.widen(bytebuf.as_bytes(LONG_SYMBOLS)[i + code - f]), len)
+        }
+    }
+    let last = (w >> 34) & 3
+    if last == 3 {
+        return (256, 30)
+    }
+    (int.widen(bytebuf.as_bytes(LONG_SYMBOLS)[179 + last]), 30)
+}
+
 /// Decodes input[at..end) onto out, appending at most limit bytes. Requires
 /// at <= end <= list.len(input). EOS inside the string, padding longer than 7 bits, or
-/// padding containing a zero bit is Malformed (RFC 7541 §5.2). Alloc: growth of out.
-/// Fails: Capacity, Malformed or TooLong. A decode error leaves the appended prefix in
-/// out. Cost: O(input bytes).
+/// padding containing a zero bit is Malformed (RFC 7541 §5.2). Alloc: growth of out, by at
+/// most the smaller of limit and 8/5 of the input. Fails: Capacity, Malformed or TooLong. A
+/// decode error leaves the appended prefix in out. Cost: O(input bytes).
 pub fn huffman_decode(
     input: Bytes,
     at: u64,
@@ -694,39 +452,69 @@ pub fn huffman_decode(
     limit: u64,
     mut out: Bytes,
 ) -> Result[(), CodingError] {
-    let mut code = 0u64
-    let mut len = 0u64
-    let mut written = 0u64
-    for i in at .. end {
-        let byte: u64 = int.widen(input[i])
-        for k in 0u64 .. 8 {
-            code = (code << 1) | ((byte >> (7 - k)) & 1)
-            len += 1
-            if len >= 5 {
-                let (first, index, count) = HUFFMAN_LENGTHS[len - 5]
-                let f: u64 = int.widen(first)
-                let c: u64 = int.widen(count)
-                if c > 0 && code >= f && code - f < c {
-                    let base: u64 = int.widen(index)
-                    let sym: u64 = int.widen(HUFFMAN_SYMBOLS[base + code - f])
-                    if sym == 256 {
-                        return Error(Malformed)
-                    }
-                    if written >= limit {
-                        return Error(TooLong)
-                    }
-                    list.push(mut out, int.narrow(sym))
-                    written += 1
-                    code = 0
-                    len = 0
-                } else if len >= 30 {
-                    return Error(Malformed)
+    let start = list.len(out)
+    // The shortest code has 5 bits, so only limit can stop a symbol that fits the input.
+    let stop = start + order.min(limit, (end - at) * 8 / 5)
+    list.fill(mut out, stop - start, 0u8)
+    let mut pos = start
+    let done = decode_symbols(input, at, end, stop, mut out, mut pos)
+    list.truncate(mut out, pos)
+    done
+}
+
+fn decode_symbols(
+    input: Bytes,
+    at: u64,
+    end: u64,
+    stop: u64,
+    mut out: Bytes,
+    mut pos: u64,
+) -> Result[(), CodingError] noalloc {
+    let mut i = at
+    // The next bits, first at the top. Past the input they are ones, the start of EOS.
+    let mut w = 0u64
+    let mut held = 0u64
+    loop {
+        if held < 30 {
+            if end - i >= 4 {
+                let next: u32 = list.word_be(input, i)
+                let bits: u64 = int.widen(next)
+                w = w | (bits << (32 - held))
+                held += 32
+                i += 4
+            } else {
+                while i < end {
+                    let b: u64 = int.widen(input[i])
+                    w = w | (b << (56 - held))
+                    held += 8
+                    i += 1
                 }
+                w = w | (0xffffffffffffffffu64 >> held)
             }
         }
+        let entry: u16 = list.word_le(bytebuf.as_bytes(SHORT_CODES), (w >> 56) * 2)
+        let short: u64 = int.widen(entry)
+        let (sym, len) = if short != 0 {
+            (short >> 4, short & 15)
+        } else {
+            long_code(w)
+        }
+        if len > held {
+            return if held < 8 && w >> 56 == 0xff {
+                Ok(())
+            } else {
+                Error(Malformed)
+            }
+        }
+        if sym == 256 {
+            return Error(Malformed)
+        }
+        if pos == stop {
+            return Error(TooLong)
+        }
+        out[pos] = int.truncate(sym)
+        pos += 1
+        w = w << len
+        held -= len
     }
-    if len > 7 || code != (1u64 << len) - 1 {
-        return Error(Malformed)
-    }
-    Ok(())
 }

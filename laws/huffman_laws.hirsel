@@ -1,0 +1,397 @@
+/// The bit strings of RFC 7541 Appendix B by symbol, with their lengths. 256 is EOS.
+const APPENDIX_B: Inline[
+    (u64, u64),
+    257,
+] = [
+    (0x1ff8, 13),
+    (0x7fffd8, 23),
+    (0xfffffe2, 28),
+    (0xfffffe3, 28),
+    (0xfffffe4, 28),
+    (0xfffffe5, 28),
+    (0xfffffe6, 28),
+    (0xfffffe7, 28),
+    (0xfffffe8, 28),
+    (0xffffea, 24),
+    (0x3ffffffc, 30),
+    (0xfffffe9, 28),
+    (0xfffffea, 28),
+    (0x3ffffffd, 30),
+    (0xfffffeb, 28),
+    (0xfffffec, 28),
+    (0xfffffed, 28),
+    (0xfffffee, 28),
+    (0xfffffef, 28),
+    (0xffffff0, 28),
+    (0xffffff1, 28),
+    (0xffffff2, 28),
+    (0x3ffffffe, 30),
+    (0xffffff3, 28),
+    (0xffffff4, 28),
+    (0xffffff5, 28),
+    (0xffffff6, 28),
+    (0xffffff7, 28),
+    (0xffffff8, 28),
+    (0xffffff9, 28),
+    (0xffffffa, 28),
+    (0xffffffb, 28),
+    (0x14, 6),
+    (0x3f8, 10),
+    (0x3f9, 10),
+    (0xffa, 12),
+    (0x1ff9, 13),
+    (0x15, 6),
+    (0xf8, 8),
+    (0x7fa, 11),
+    (0x3fa, 10),
+    (0x3fb, 10),
+    (0xf9, 8),
+    (0x7fb, 11),
+    (0xfa, 8),
+    (0x16, 6),
+    (0x17, 6),
+    (0x18, 6),
+    (0x0, 5),
+    (0x1, 5),
+    (0x2, 5),
+    (0x19, 6),
+    (0x1a, 6),
+    (0x1b, 6),
+    (0x1c, 6),
+    (0x1d, 6),
+    (0x1e, 6),
+    (0x1f, 6),
+    (0x5c, 7),
+    (0xfb, 8),
+    (0x7ffc, 15),
+    (0x20, 6),
+    (0xffb, 12),
+    (0x3fc, 10),
+    (0x1ffa, 13),
+    (0x21, 6),
+    (0x5d, 7),
+    (0x5e, 7),
+    (0x5f, 7),
+    (0x60, 7),
+    (0x61, 7),
+    (0x62, 7),
+    (0x63, 7),
+    (0x64, 7),
+    (0x65, 7),
+    (0x66, 7),
+    (0x67, 7),
+    (0x68, 7),
+    (0x69, 7),
+    (0x6a, 7),
+    (0x6b, 7),
+    (0x6c, 7),
+    (0x6d, 7),
+    (0x6e, 7),
+    (0x6f, 7),
+    (0x70, 7),
+    (0x71, 7),
+    (0x72, 7),
+    (0xfc, 8),
+    (0x73, 7),
+    (0xfd, 8),
+    (0x1ffb, 13),
+    (0x7fff0, 19),
+    (0x1ffc, 13),
+    (0x3ffc, 14),
+    (0x22, 6),
+    (0x7ffd, 15),
+    (0x3, 5),
+    (0x23, 6),
+    (0x4, 5),
+    (0x24, 6),
+    (0x5, 5),
+    (0x25, 6),
+    (0x26, 6),
+    (0x27, 6),
+    (0x6, 5),
+    (0x74, 7),
+    (0x75, 7),
+    (0x28, 6),
+    (0x29, 6),
+    (0x2a, 6),
+    (0x7, 5),
+    (0x2b, 6),
+    (0x76, 7),
+    (0x2c, 6),
+    (0x8, 5),
+    (0x9, 5),
+    (0x2d, 6),
+    (0x77, 7),
+    (0x78, 7),
+    (0x79, 7),
+    (0x7a, 7),
+    (0x7b, 7),
+    (0x7ffe, 15),
+    (0x7fc, 11),
+    (0x3ffd, 14),
+    (0x1ffd, 13),
+    (0xffffffc, 28),
+    (0xfffe6, 20),
+    (0x3fffd2, 22),
+    (0xfffe7, 20),
+    (0xfffe8, 20),
+    (0x3fffd3, 22),
+    (0x3fffd4, 22),
+    (0x3fffd5, 22),
+    (0x7fffd9, 23),
+    (0x3fffd6, 22),
+    (0x7fffda, 23),
+    (0x7fffdb, 23),
+    (0x7fffdc, 23),
+    (0x7fffdd, 23),
+    (0x7fffde, 23),
+    (0xffffeb, 24),
+    (0x7fffdf, 23),
+    (0xffffec, 24),
+    (0xffffed, 24),
+    (0x3fffd7, 22),
+    (0x7fffe0, 23),
+    (0xffffee, 24),
+    (0x7fffe1, 23),
+    (0x7fffe2, 23),
+    (0x7fffe3, 23),
+    (0x7fffe4, 23),
+    (0x1fffdc, 21),
+    (0x3fffd8, 22),
+    (0x7fffe5, 23),
+    (0x3fffd9, 22),
+    (0x7fffe6, 23),
+    (0x7fffe7, 23),
+    (0xffffef, 24),
+    (0x3fffda, 22),
+    (0x1fffdd, 21),
+    (0xfffe9, 20),
+    (0x3fffdb, 22),
+    (0x3fffdc, 22),
+    (0x7fffe8, 23),
+    (0x7fffe9, 23),
+    (0x1fffde, 21),
+    (0x7fffea, 23),
+    (0x3fffdd, 22),
+    (0x3fffde, 22),
+    (0xfffff0, 24),
+    (0x1fffdf, 21),
+    (0x3fffdf, 22),
+    (0x7fffeb, 23),
+    (0x7fffec, 23),
+    (0x1fffe0, 21),
+    (0x1fffe1, 21),
+    (0x3fffe0, 22),
+    (0x1fffe2, 21),
+    (0x7fffed, 23),
+    (0x3fffe1, 22),
+    (0x7fffee, 23),
+    (0x7fffef, 23),
+    (0xfffea, 20),
+    (0x3fffe2, 22),
+    (0x3fffe3, 22),
+    (0x3fffe4, 22),
+    (0x7ffff0, 23),
+    (0x3fffe5, 22),
+    (0x3fffe6, 22),
+    (0x7ffff1, 23),
+    (0x3ffffe0, 26),
+    (0x3ffffe1, 26),
+    (0xfffeb, 20),
+    (0x7fff1, 19),
+    (0x3fffe7, 22),
+    (0x7ffff2, 23),
+    (0x3fffe8, 22),
+    (0x1ffffec, 25),
+    (0x3ffffe2, 26),
+    (0x3ffffe3, 26),
+    (0x3ffffe4, 26),
+    (0x7ffffde, 27),
+    (0x7ffffdf, 27),
+    (0x3ffffe5, 26),
+    (0xfffff1, 24),
+    (0x1ffffed, 25),
+    (0x7fff2, 19),
+    (0x1fffe3, 21),
+    (0x3ffffe6, 26),
+    (0x7ffffe0, 27),
+    (0x7ffffe1, 27),
+    (0x3ffffe7, 26),
+    (0x7ffffe2, 27),
+    (0xfffff2, 24),
+    (0x1fffe4, 21),
+    (0x1fffe5, 21),
+    (0x3ffffe8, 26),
+    (0x3ffffe9, 26),
+    (0xffffffd, 28),
+    (0x7ffffe3, 27),
+    (0x7ffffe4, 27),
+    (0x7ffffe5, 27),
+    (0xfffec, 20),
+    (0xfffff3, 24),
+    (0xfffed, 20),
+    (0x1fffe6, 21),
+    (0x3fffe9, 22),
+    (0x1fffe7, 21),
+    (0x1fffe8, 21),
+    (0x7ffff3, 23),
+    (0x3fffea, 22),
+    (0x3fffeb, 22),
+    (0x1ffffee, 25),
+    (0x1ffffef, 25),
+    (0xfffff4, 24),
+    (0xfffff5, 24),
+    (0x3ffffea, 26),
+    (0x7ffff4, 23),
+    (0x3ffffeb, 26),
+    (0x7ffffe6, 27),
+    (0x3ffffec, 26),
+    (0x3ffffed, 26),
+    (0x7ffffe7, 27),
+    (0x7ffffe8, 27),
+    (0x7ffffe9, 27),
+    (0x7ffffea, 27),
+    (0x7ffffeb, 27),
+    (0xffffffe, 28),
+    (0x7ffffec, 27),
+    (0x7ffffed, 27),
+    (0x7ffffee, 27),
+    (0x7ffffef, 27),
+    (0x7fffff0, 27),
+    (0x3ffffee, 26),
+    (0x3fffffff, 30),
+]
+
+/// Bits, most significant first, as whole bytes and the bits still open.
+type Bits {
+    whole: Bytes,
+    open: u64,
+    count: u64
+}
+
+fn put(mut b: Bits, bits: u64, n: u64) {
+    for k in 0u64 .. n {
+        b.open = b.open * 2 + ((bits >> (n - 1 - k)) & 1)
+        b.count += 1
+        if b.count == 8 {
+            list.push(mut b.whole, int.narrow(b.open))
+            b.open = 0
+            b.count = 0
+        }
+    }
+}
+
+/// `lead` zeros ("0" is 00000), so that a code can start at every bit of a byte.
+fn after_zeros(lead: u64) -> Bits {
+    let mut b = Bits(whole: list.new(), open: 0, count: 0)
+    for _ in 0u64 .. lead {
+        put(mut b, 0, 5)
+    }
+    b
+}
+
+fn closed(take b: Bits, padding: u64) -> Bytes {
+    if b.count > 0 {
+        let n = 8 - b.count
+        put(mut b, padding, n)
+    }
+    clone(b.whole)
+}
+
+fn refused(coded: Bytes, what: String) -> Result[(), String] {
+    let mut out: Bytes = list.new()
+    assert(
+        field_coding.huffman_decode(coded, 0, list.len(coded), 64, mut out) == Error(Malformed),
+        what,
+    )
+}
+
+/// RFC 7541 §5.2 and Appendix B: every code at every bit offset, last in the string and with
+/// more behind it. Bytes outside at..end are zeros, which are codes, so reading one shows.
+@test
+fn every_rfc7541_code_decodes_at_every_bit_offset_and_bad_endings_are_malformed() -> Result[
+    (),
+    String,
+] {
+    for lead in 0u64 .. 8 {
+        for sym in 0u64 .. 256 {
+            let (code, n) = APPENDIX_B[sym]
+            for behind in [0u64, 9u64] {
+                let mut text: Bytes = list.new()
+                list.fill(mut text, lead, b'0')
+                list.push(mut text, int.narrow(sym))
+                list.fill(mut text, behind, b'0')
+                let mut b = after_zeros(lead)
+                put(mut b, code, n)
+                for _ in 0u64 .. behind {
+                    put(mut b, 0, 5)
+                }
+                let spare = (8 - b.count) % 8
+                let coded = closed(clone(b), 0xff)
+                let mut framed: Bytes = b"\x00"
+                list.append(mut framed, coded)
+                list.fill(mut framed, 9, 0u8)
+                let mut out: Bytes = b"kept"
+                assert(
+                    field_coding.huffman_decode(
+                        framed,
+                        1,
+                        1 + list.len(coded),
+                        list.len(text),
+                        mut out,
+                    )
+                        == Ok(())
+                        && list.starts_with(out, b"kept")
+                        && list.slice(out, 4, list.len(out))
+                            == text, "symbol \(sym) after \(lead) zeros was not decoded",
+                )?
+                let mut back: Bytes = list.new()
+                field_coding.huffman_encode(text, mut back)
+                assert(back == coded, "symbol \(sym) after \(lead) zeros was not encoded")?
+                // No code is 1 to 7 ones, nor such a run whose last bit is zero.
+                if spare > 0 {
+                    refused(closed(clone(b), 0xfe), "padding ending in a zero was accepted")?
+                }
+                let mut long = clone(coded)
+                list.push(mut long, 0xff)
+                refused(long, "\(spare + 8) bits of padding were accepted")?
+            }
+        }
+        let (eos, n) = APPENDIX_B[256]
+        for behind in [0u64, 9u64] {
+            let mut b = after_zeros(lead)
+            put(mut b, eos, n)
+            for _ in 0u64 .. behind {
+                put(mut b, 0, 5)
+            }
+            refused(closed(take b, 0xff), "EOS after \(lead) zeros was accepted")?
+        }
+    }
+    Ok(())
+}
+
+/// The densest input, "0" as 00000: 8 output bytes for 5 of input.
+@test
+fn dense_huffman_input_stops_at_the_output_limit() -> Result[(), String] {
+    let mut coded: Bytes = list.new()
+    list.fill(mut coded, 5000, 0u8)
+    for limit in [0u64, 1u64, 7u64, 100u64, 7999u64] {
+        let mut out: Bytes = b"kept"
+        assert(
+            field_coding.huffman_decode(coded, 0, 5000, limit, mut out) == Error(TooLong)
+                && list.len(out) == 4 + limit
+                && list.capacity(out)
+                    <= 2 * (4 + limit), "\(limit) bytes of output or their storage were exceeded",
+        )?
+    }
+    for limit in [8000u64, 18446744073709551615u64] {
+        let mut out: Bytes = b"kept"
+        assert(
+            field_coding.huffman_decode(coded, 0, 5000, limit, mut out) == Ok(())
+                && list.len(out) == 8004
+                && list.count_byte(out, 4, 8004, b'0')
+                    == 8000, "a string that fits \(limit) bytes was refused",
+        )?
+    }
+    Ok(())
+}
