@@ -21,7 +21,9 @@ jobs:
     uses: hirsel-lang/.github/.github/workflows/package-laws.yml@bf44d0a19ff846c0a2dfbd813923d78e57371560
     with:
       required: |
-        hirsel.ai/http_wire@1/laws/structured_field_dictionary_rows_set_priority_by_rfc9218
-        hirsel.ai/http_wire@1/laws/rfc9218_members_are_last_wins_and_invalid_values_fall_back
+        hirsel.ai/http_wire@1/laws/huffman_strings_match_rfc7541_and_bad_padding_is_malformed
+        hirsel.ai/http_wire@1/laws/prefixed_integers_match_rfc7541_c1_at_every_cut
         hirsel.ai/http_wire@1/laws/rfc9218_field_values_are_canonical_and_reparse
-      floors: '{".": 3}'
+        hirsel.ai/http_wire@1/laws/rfc9218_members_are_last_wins_and_invalid_values_fall_back
+        hirsel.ai/http_wire@1/laws/structured_field_dictionary_rows_set_priority_by_rfc9218
+      floors: '{".": 5}'

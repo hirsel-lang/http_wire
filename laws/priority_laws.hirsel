@@ -99,6 +99,101 @@ fn rfc9218_field_values_are_canonical_and_reparse() -> Result[(), String] {
     assert(priority.priority(200, false).urgency == 7, "urgency above 7 was not clamped")
 }
 
+/// RFC 7541 Appendix C.1 (10 and 1337 with a 5-bit prefix, 42 with 8 bits), the largest
+/// integer RFC 9204 §4.1.1 requires, and continuation bytes that add nothing.
+@test
+fn prefixed_integers_match_rfc7541_c1_at_every_cut() -> Result[(), String] {
+    let cases: List[
+        (Bytes, u64, u64),
+    ] = [
+        (b"\x0a", 5, 10),
+        (b"\x1f\x9a\x0a", 5, 1337),
+        (b"\x2a", 8, 42),
+        (b"\x1f\x00", 5, 31),
+        (b"\xff\x80\x00", 8, 255),
+        (b"\x7f\x80\xff\xff\xff\xff\xff\xff\xff\x3f", 7, 4611686018427387903),
+    ]
+    for (raw, bits, want) in cases {
+        let end = list.len(raw)
+        for cut in 0u64 .. end {
+            let mut at = 0u64
+            assert(
+                field_coding.read_prefixed(raw, mut at, cut, bits) == Ok(None) && at == 0,
+                "a cut integer was read or moved the cursor",
+            )?
+        }
+        let mut at = 0u64
+        assert(field_coding.read_prefixed(raw, mut at, end, bits) == Ok(Some(want)), "wrong value")?
+        assert(at == end, "the cursor did not stop after the integer")?
+    }
+    // One past 2^62 - 1, a value past u64, and an endless run of empty continuations.
+    for raw in [
+        b"\x7f\x81\xff\xff\xff\xff\xff\xff\xff\x3f",
+        b"\x7f\xff\xff\xff\xff\xff\xff\xff\xff\xff\x7f",
+        b"\x7f\x80\x80\x80\x80\x80\x80\x80\x80\x80\x80\x80\x00",
+    ] {
+        let mut at = 0u64
+        assert(
+            field_coding.read_prefixed(raw, mut at, list.len(raw), 7) == Error(Malformed)
+                && at == 0,
+            "an integer past the limit was accepted",
+        )?
+    }
+    let mut out: Bytes = list.new()
+    field_coding.write_prefixed(1337, 5, 0xe0, mut out)
+    field_coding.write_prefixed(31, 5, 0, mut out)
+    assert(out == b"\xff\x9a\x0a\x1f\x00", "encoding differs from RFC 7541 C.1")
+}
+
+/// The strings of RFC 7541 Appendix C.4 and C.6, and the padding rules of §5.2.
+@test
+fn huffman_strings_match_rfc7541_and_bad_padding_is_malformed() -> Result[(), String] {
+    let cases: List[
+        (Bytes, Bytes),
+    ] = [
+        (b"", b""),
+        (b"\xf1\xe3\xc2\xe5\xf2\x3a\x6b\xa0\xab\x90\xf4\xff", b"www.example.com"),
+        (b"\xa8\xeb\x10\x64\x9c\xbf", b"no-cache"),
+        (b"\x25\xa8\x49\xe9\x5b\xb8\xe8\xb4\xbf", b"custom-value"),
+        (b"\x64\x02", b"302"),
+        (
+            b"\xd0\x7a\xbe\x94\x10\x54\xd4\x44\xa8\x20\x05\x95\x04\x0b\x81\x66\xe0\x82\xa6\x2d\x1b\xff",
+            b"Mon, 21 Oct 2013 20:13:21 GMT",
+        ),
+    ]
+    for (coded, text) in cases {
+        let mut out: Bytes = list.new()
+        let n = list.len(text)
+        assert(
+            field_coding.huffman_decode(coded, 0, list.len(coded), n, mut out) == Ok(())
+                && out == text,
+            "decoding differs from RFC 7541",
+        )?
+        let mut back: Bytes = list.new()
+        field_coding.huffman_encode(text, mut back)
+        assert(back == coded, "encoding differs from RFC 7541")?
+        assert(field_coding.huffman_len(text) == list.len(coded), "wrong coded length")?
+        if n > 0 {
+            list.clear(mut out)
+            assert(
+                field_coding.huffman_decode(coded, 0, list.len(coded), n - 1, mut out)
+                    == Error(TooLong)
+                    && list.len(out) == n - 1,
+                "the output limit was not kept",
+            )?
+        }
+    }
+    // "0" is 00000. Zero padding, a whole byte of padding, EOS, and EOS after a symbol.
+    for coded in [b"\x00", b"\x07\xff", b"\xff", b"\xff\xff\xff\xff", b"\x07\xff\xff\xff\xff"] {
+        let mut out: Bytes = list.new()
+        assert(
+            field_coding.huffman_decode(coded, 0, list.len(coded), 64, mut out) == Error(Malformed),
+            "malformed padding or EOS was accepted",
+        )?
+    }
+    Ok(())
+}
+
 fn only_ows(raw: Bytes) -> bool {
     for b in raw {
         if b != 0x20 && b != 0x09 {
