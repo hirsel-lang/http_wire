@@ -54,7 +54,6 @@ pub fn field_value(p: Priority) -> (Inline[u8, 6], u64) noalloc {
     )
 }
 
-// ---------------------------------------------------------------------------------------
 // RFC 8941 Structured Fields Dictionary parsing for RFC 9218 Priority.
 fn is_ows(c: u8) -> bool noalloc {
     c == 0x20 || c == 0x09
