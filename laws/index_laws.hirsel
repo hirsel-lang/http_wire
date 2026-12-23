@@ -1,0 +1,69 @@
+fn step(mut x: u64) -> u64 {
+    x = x ^ (x << 13)
+    x = x ^ (x >> 7)
+    x = x ^ (x << 17)
+    x
+}
+
+/// The model is the plain list of filed entries. Hashes come from a few values that share
+/// buckets and tag bits, so walks pass strangers, dead entries and reused slots.
+@test
+fn index_walks_meet_every_live_match_once_newest_first() -> Result[(), String] {
+    for slots in [1u64, 2u64, 3u64, 8u64, 16u64] {
+        let mut rng = 0x9e3779b97f4a7c15u64 ^ slots
+        let mut x = field_index.sized(slots)
+        let mut filed: List[(u64, u64)] = list.new()
+        let mut live: u64 = 0
+        for round in 0u64 .. 600 {
+            let name = (step(mut rng) % 3) << 32 | step(mut rng) % 5
+            let whole = (step(mut rng) % 3) << 62 | step(mut rng) % 5
+            field_index.file(mut x, name, whole)
+            list.push(mut filed, (name, whole))
+            live = 1
+                + step(mut rng)
+                    % if live + 1 < slots {
+                        live + 1
+                    } else {
+                        slots
+                    }
+            for by_name in [true, false] {
+                let wanted = if by_name {
+                    name
+                } else {
+                    whole
+                }
+                let mut walk = if by_name {
+                    field_index.named(x, wanted)
+                } else {
+                    field_index.matching(x, wanted)
+                }
+                let mut met: List[u64] = list.new()
+                while let Some(newer) = field_index.candidate(x, mut walk, live) {
+                    let (n, w) = filed[list.len(filed) - 1 - newer]
+                    let have = if by_name {
+                        n
+                    } else {
+                        w
+                    }
+                    if have == wanted {
+                        list.push(mut met, newer)
+                    }
+                }
+                let mut expected: List[u64] = list.new()
+                for newer in 0u64 .. live {
+                    let (n, w) = filed[list.len(filed) - 1 - newer]
+                    let have = if by_name {
+                        n
+                    } else {
+                        w
+                    }
+                    if have == wanted {
+                        list.push(mut expected, newer)
+                    }
+                }
+                assert(met == expected, "\(slots) slots, round \(round): a live entry was missed")?
+            }
+        }
+    }
+    Ok(())
+}

@@ -400,6 +400,7 @@ pub fn huffman_len(s: Bytes) -> u64 noalloc {
 /// Appends s in RFC 7541 §5.2 Huffman coding, most significant bit first and padded with the
 /// high bits of EOS. Alloc: growth of out. Fails: Capacity. Cost: O(input bytes).
 pub fn huffman_encode(s: Bytes, mut out: Bytes) {
+    // The low held bits of acc are not written yet; what is above them already is.
     let mut acc = 0u64
     let mut held = 0u64
     for b in s {
@@ -409,15 +410,18 @@ pub fn huffman_encode(s: Bytes, mut out: Bytes) {
         let w: u64 = int.widen(n)
         acc = (acc << w) | c
         held += w
-        while held >= 8 {
-            held -= 8
-            list.push(mut out, int.narrow((acc >> held) & 0xff))
+        if held >= 32 {
+            held -= 32
+            let word: u32 = int.truncate(acc >> held)
+            list.put_word_be(mut out, word)
         }
-        acc = acc & ((1u64 << held) - 1)
     }
-    if held > 0 {
-        let pad = 8 - held
-        list.push(mut out, int.narrow(((acc << pad) | ((1u64 << pad) - 1)) & 0xff))
+    let pad = (8 - held % 8) % 8
+    acc = (acc << pad) | ((1u64 << pad) - 1)
+    held += pad
+    while held > 0 {
+        held -= 8
+        list.push(mut out, int.truncate(acc >> held))
     }
 }
 

@@ -1,0 +1,175 @@
+//! An index over an HPACK or QPACK encoder's table, whose entries leave oldest first.
+
+/// The next older entry in each of an entry's two chains.
+type Older: key {
+    name: u32,
+    field: u32
+}
+
+/// Chains of entries by name and by whole field, newest first: names and fields hold each
+/// chain's newest entry. A link is the low bits of an entry's number, counted from 1, under
+/// LINKED and four bits of the hash it was filed by. Eviction leaves the index alone: an
+/// entry that is no longer live, or whose slot a newer one has taken, ends its chain.
+pub opaque type Index: send {
+    older: List[Older],
+    names: List[u32],
+    fields: List[u32],
+    filed: u64
+}
+
+const LINKED: u32 = 0x08000000
+
+const NUMBER: u32 = 0x07ffffff
+
+const TAG: u32 = 0xf0000000
+
+/// An index with no room and no allocated storage.
+pub fn empty() -> Index noalloc {
+    Index(older: list.new(), names: list.new(), fields: list.new(), filed: 0)
+}
+
+fn round_up(slots: u64) -> u64 noalloc {
+    let mut n: u64 = 1
+    while n < slots {
+        n *= 2
+    }
+    n
+}
+
+fn buckets(room: u64) -> u64 noalloc {
+    if room == 1 {
+        1
+    } else {
+        room / 2
+    }
+}
+
+/// The logical charge of an index with room for slots entries.
+pub fn index_charge(slots: u64) -> u64 {
+    let n = round_up(slots)
+    option.unwrap(charge.seq(bytes[Older], n))
+        + 2 * option.unwrap(charge.seq(bytes[u32], buckets(n)))
+}
+
+/// How many live entries x has room for: 0, or a power of two.
+pub fn room(x: Index) -> u64 noalloc {
+    list.len(x.older)
+}
+
+/// An index with room for slots live entries, rounded up to a power of two.
+pub fn sized(slots: u64) -> Index {
+    let n = round_up(slots)
+    let m = buckets(n)
+    let mut x = empty()
+    list.reserve(mut x.older, n)
+    list.fill(mut x.older, n, Older(name: 0, field: 0))
+    list.reserve(mut x.names, m)
+    list.fill(mut x.names, m, 0)
+    list.reserve(mut x.fields, m)
+    list.fill(mut x.fields, m, 0)
+    take x
+}
+
+fn tag(h: u64) -> u32 noalloc {
+    let top: u32 = int.truncate(h >> 32)
+    top & TAG
+}
+
+/// Files the table's newest entry. Requires room(x) > 0.
+pub fn file(mut x: Index, name_hash: u64, field_hash: u64) noalloc {
+    let mask = list.len(x.names) - 1
+    let a = name_hash & mask
+    let b = field_hash & mask
+    x.older[x.filed & (list.len(x.older) - 1)] = Older(name: x.names[a], field: x.fields[b])
+    x.filed += 1
+    let low: u32 = int.truncate(x.filed)
+    let link = (low & NUMBER) | LINKED
+    x.names[a] = link | tag(name_hash)
+    x.fields[b] = link | tag(field_hash)
+}
+
+/// A walk over the entries that may match, newest first.
+pub opaque type Walk: key {
+    next: u32,
+    tag: u32,
+    from: u64,
+    by_name: bool
+}
+
+/// The entries that may have the name whose hash is name_hash.
+pub fn named(x: Index, name_hash: u64) -> Walk noalloc {
+    let next = if list.len(x.names) == 0 {
+        0u32
+    } else {
+        x.names[name_hash & (list.len(x.names) - 1)]
+    }
+    Walk(next: next, tag: tag(name_hash), from: 0, by_name: true)
+}
+
+/// The entries that may be the field whose hash is field_hash.
+pub fn matching(x: Index, field_hash: u64) -> Walk noalloc {
+    let next = if list.len(x.fields) == 0 {
+        0u32
+    } else {
+        x.fields[field_hash & (list.len(x.fields) - 1)]
+    }
+    Walk(next: next, tag: tag(field_hash), from: 0, by_name: false)
+}
+
+/// The next candidate among the table's live newest entries, 0 being the newest of all. Only
+/// a comparison tells whether it matches.
+pub fn candidate(x: Index, mut w: Walk, live: u64) -> Option[u64] noalloc {
+    while w.next != 0 {
+        let number: u64 = int.widen(w.next & NUMBER)
+        let wrap: u64 = int.widen(NUMBER)
+        let d = int.wrapping_sub(x.filed, number) & wrap
+        if d < w.from || d >= live {
+            return None
+        }
+        let hit = w.next & TAG == w.tag
+        let older = x.older[(x.filed - 1 - d) & (list.len(x.older) - 1)]
+        w.next = if w.by_name {
+            older.name
+        } else {
+            older.field
+        }
+        w.from = d + 1
+        if hit {
+            return Some(d)
+        }
+    }
+    None
+}
+
+fn mix(h: u64, w: u64) -> u64 noalloc {
+    let x = int.wrapping_mul(h ^ w, 0x9e3779b97f4a7c15)
+    x ^ (x >> 32)
+}
+
+/// The hash an entry is filed by: of its name with seed 0, and of its value with the name's
+/// hash as seed. A collision costs a comparison, never a wrong match.
+pub fn hash(seed: u64, b: Bytes) -> u64 noalloc {
+    let n = list.len(b)
+    let mut h = mix(seed, n)
+    if n >= 8 {
+        let last = n - 8
+        let mut i: u64 = 0
+        while i < last {
+            h = mix(h, list.word_le(b, i))
+            i += 8
+        }
+        return mix(h, list.word_le(b, last))
+    }
+    if n >= 4 {
+        let first: u32 = list.word_le(b, 0)
+        let last: u32 = list.word_le(b, n - 4)
+        let low: u64 = int.widen(first)
+        let high: u64 = int.widen(last)
+        return mix(h, low | (high << 32))
+    }
+    let mut short: u64 = 0
+    for x in b {
+        short = (short << 8) | int.widen(x)
+    }
+    mix(h, short)
+}
