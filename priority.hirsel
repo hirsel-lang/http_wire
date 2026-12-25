@@ -63,25 +63,17 @@ fn is_lcalpha(c: u8) -> bool noalloc {
     c >= b'a' && c <= b'z'
 }
 
-fn is_alpha(c: u8) -> bool noalloc {
-    (c >= b'a' && c <= b'z') || (c >= b'A' && c <= b'Z')
-}
-
-fn is_digit(c: u8) -> bool noalloc {
-    c >= b'0' && c <= b'9'
-}
-
 fn is_key_start(c: u8) -> bool noalloc {
     is_lcalpha(c) || c == b'*'
 }
 
 fn is_key_char(c: u8) -> bool noalloc {
-    is_lcalpha(c) || is_digit(c) || c == b'_' || c == b'-' || c == b'.' || c == b'*'
+    is_lcalpha(c) || int.is_ascii_digit(c) || c == b'_' || c == b'-' || c == b'.' || c == b'*'
 }
 
 fn is_tchar(c: u8) -> bool noalloc {
-    is_alpha(c)
-        || is_digit(c)
+    int.is_ascii_alpha(c)
+        || int.is_ascii_digit(c)
         || c == b'!'
         || c == b'#'
         || c == b'$'
@@ -136,18 +128,18 @@ fn parse_bare_item(b: Bytes, mut at: u64, end: u64) -> Option[BareValue] noalloc
         }
         return None
     }
-    if c == b'-' || is_digit(c) {
+    if c == b'-' || int.is_ascii_digit(c) {
         let neg = c == b'-'
         if neg {
             at += 1
         }
-        if at >= end || !is_digit(b[at]) {
+        if at >= end || !int.is_ascii_digit(b[at]) {
             return None
         }
         let mut digits: u64 = 0
         let mut val: i64 = 0
         let mut is_decimal = false
-        while at < end && is_digit(b[at]) {
+        while at < end && int.is_ascii_digit(b[at]) {
             digits += 1
             if digits > 15 {
                 return None
@@ -163,7 +155,7 @@ fn parse_bare_item(b: Bytes, mut at: u64, end: u64) -> Option[BareValue] noalloc
             }
             at += 1
             let mut frac: u64 = 0
-            while at < end && is_digit(b[at]) {
+            while at < end && int.is_ascii_digit(b[at]) {
                 frac += 1
                 if frac > 3 {
                     return None
@@ -211,7 +203,11 @@ fn parse_bare_item(b: Bytes, mut at: u64, end: u64) -> Option[BareValue] noalloc
         at += 1
         while at < end && b[at] != b':' {
             let ch = b[at]
-            let ok = is_alpha(ch) || is_digit(ch) || ch == b'+' || ch == b'/' || ch == b'='
+            let ok = int.is_ascii_alpha(ch)
+                || int.is_ascii_digit(ch)
+                || ch == b'+'
+                || ch == b'/'
+                || ch == b'='
             if !ok {
                 return None
             }
@@ -223,7 +219,7 @@ fn parse_bare_item(b: Bytes, mut at: u64, end: u64) -> Option[BareValue] noalloc
         at += 1
         return Some(OtherVal)
     }
-    if is_alpha(c) || c == b'*' {
+    if int.is_ascii_alpha(c) || c == b'*' {
         at += 1
         while at < end && (is_tchar(b[at]) || b[at] == b':' || b[at] == b'/') {
             at += 1
