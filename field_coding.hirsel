@@ -494,6 +494,9 @@ fn decode_symbols(
                     i += 1
                 }
                 w = w | (0xffffffffffffffffu64 >> held)
+                if held < 8 && w >> 56 == 0xff {
+                    return Ok(())
+                }
             }
         }
         let entry: u16 = list.word_le(bytebuf.as_bytes(SHORT_CODES), (w >> 56) * 2)
@@ -501,16 +504,13 @@ fn decode_symbols(
         let (sym, len) = if short != 0 {
             (short >> 4, short & 15)
         } else {
-            long_code(w)
+            let (s, l) = long_code(w)
+            if s == 256 {
+                return Error(Malformed)
+            }
+            (s, l)
         }
         if len > held {
-            return if held < 8 && w >> 56 == 0xff {
-                Ok(())
-            } else {
-                Error(Malformed)
-            }
-        }
-        if sym == 256 {
             return Error(Malformed)
         }
         if pos == stop {
