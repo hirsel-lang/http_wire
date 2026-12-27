@@ -342,7 +342,7 @@ pub fn parse_onto(input: Bytes, base: Priority) -> Priority noalloc {
                         IntVal(v) if v >= 0 && v <= 7 => {
                             u_val = Some(int.narrow(v))
                         },
-                        _ => {
+                        IntVal(..) | BoolVal(..) | OtherVal => {
                             u_val = None
                         },
                     }
@@ -352,7 +352,7 @@ pub fn parse_onto(input: Bytes, base: Priority) -> Priority noalloc {
                         BoolVal(flag) => {
                             i_val = Some(flag)
                         },
-                        _ => {
+                        IntVal(..) | OtherVal => {
                             i_val = None
                         },
                     }
