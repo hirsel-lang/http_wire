@@ -286,6 +286,19 @@ const HUFFMAN_CODES: Inline[
     (1073741823, 30),
 ]
 
+/// code * 256 + bit length by byte, so the low bytes of eight entries add up without a carry.
+const CODES: Inline[u64, 256] = packed_codes()
+
+fn packed_codes() -> Inline[u64, 256] {
+    let mut out: Inline[u64, 256] = [0; 256]
+    for sym in 0u64 .. 256 {
+        let (code, n) = HUFFMAN_CODES[sym]
+        let c: u64 = int.widen(code)
+        out[sym] = c * 256 + int.widen(n)
+    }
+    out
+}
+
 /// For the next 12 bits, the one or two whole codes at their top, from the low byte up: first
 /// symbol, second symbol or 0, bits of both, bits of the first * 4 + count. 0 when the first code
 /// is longer than 12 bits.
@@ -436,12 +449,26 @@ pub fn write_prefixed(n: u64, bits: u64, flags: u8, mut out: Bytes) {
 
 /// The Huffman-coded length of s in bytes, padding included. Alloc: none. Cost: O(input bytes).
 pub fn huffman_len(s: Bytes) -> u64 noalloc {
+    let codes = view CODES
+    let size = list.len(s)
     let mut bits = 0u64
-    for b in s {
-        let i: u64 = int.widen(b)
-        let (_, n) = HUFFMAN_CODES[i]
-        let w: u64 = int.widen(n)
-        bits += w
+    let mut at = 0u64
+    while size - at >= 8 {
+        let w: u64 = list.word_le(s, at)
+        let low = codes[w & 255]
+            + codes[(w >> 8) & 255]
+            + codes[(w >> 16) & 255]
+            + codes[(w >> 24) & 255]
+        let high = codes[(w >> 32) & 255]
+            + codes[(w >> 40) & 255]
+            + codes[(w >> 48) & 255]
+            + codes[w >> 56]
+        bits += (low + high) & 255
+        at += 8
+    }
+    while at < size {
+        bits += codes[int.widen(s[at])] & 255
+        at += 1
     }
     (bits + 7) / 8
 }
@@ -449,28 +476,74 @@ pub fn huffman_len(s: Bytes) -> u64 noalloc {
 /// Appends s in RFC 7541 §5.2 Huffman coding, most significant bit first and padded with the
 /// high bits of EOS. Alloc: growth of out. Fails: Capacity. Cost: O(input bytes).
 pub fn huffman_encode(s: Bytes, mut out: Bytes) {
-    // The low held bits of acc are not written yet; what is above them already is.
+    let codes = view CODES
+    // The low held bits of acc, fewer than 64, are not written yet; what is above them already is.
     let mut acc = 0u64
     let mut held = 0u64
-    for b in s {
-        let i: u64 = int.widen(b)
-        let (code, n) = HUFFMAN_CODES[i]
-        let c: u64 = int.widen(code)
-        let w: u64 = int.widen(n)
-        acc = (acc << w) | c
-        held += w
-        if held >= 32 {
-            held -= 32
-            let word: u32 = int.truncate(acc >> held)
-            list.put_word_be(mut out, word)
+    let size = list.len(s)
+    let mut at = 0u64
+    while at < size {
+        if size - at >= 8 {
+            let q: u64 = list.word_le(s, at)
+            let a = codes[q & 255]
+            let b = codes[(q >> 8) & 255]
+            let c = codes[(q >> 16) & 255]
+            let d = codes[(q >> 24) & 255]
+            let e = codes[(q >> 32) & 255]
+            let f = codes[(q >> 40) & 255]
+            let g = codes[(q >> 48) & 255]
+            let h = codes[q >> 56]
+            let cd = c + d
+            let gh = g + h
+            let last = e + f + gh
+            let bits = (a + b + cd + last) & 255
+            if bits < 64 {
+                let ab = ((a >> 8) << (b & 63)) | (b >> 8)
+                let ef = ((e >> 8) << (f & 63)) | (f >> 8)
+                let abcd = (((ab << (c & 63)) | (c >> 8)) << (d & 63)) | (d >> 8)
+                let efgh = (((ef << (g & 63)) | (g >> 8)) << (h & 63)) | (h >> 8)
+                let group = (abcd << (last & 63)) | efgh
+                at += 8
+                held += bits
+                if held < 64 {
+                    acc = (acc << bits) | group
+                } else {
+                    held -= 64
+                    list.put_word_be(mut out, (acc << (bits - held)) | (group >> held))
+                    acc = group
+                }
+                continue
+            }
+        }
+        for _ in 0u64 .. order.min(8, size - at) {
+            let entry = codes[int.widen(s[at])]
+            at += 1
+            let bits = entry & 63
+            held += bits
+            if held < 64 {
+                acc = (acc << bits) | (entry >> 8)
+            } else {
+                held -= 64
+                list.put_word_be(mut out, (acc << (bits - held)) | ((entry >> 8) >> held))
+                acc = entry >> 8
+            }
         }
     }
-    let pad = (8 - held % 8) % 8
-    acc = (acc << pad) | ((1u64 << pad) - 1)
-    held += pad
-    while held > 0 {
-        held -= 8
-        list.push(mut out, int.truncate(acc >> held))
+    if held == 0 {
+        return
+    }
+    let mut rest = (acc << (64 - held)) | (0xffffffffffffffffu64 >> held)
+    let mut left = (held + 7) / 8
+    if left >= 4 {
+        let word: u32 = int.truncate(rest >> 32)
+        list.put_word_be(mut out, word)
+        rest = rest << 32
+        left -= 4
+    }
+    while left > 0 {
+        list.push(mut out, int.truncate(rest >> 56))
+        rest = rest << 8
+        left -= 1
     }
 }
 

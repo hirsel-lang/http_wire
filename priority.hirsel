@@ -287,9 +287,31 @@ fn skip_inner_list(b: Bytes, mut at: u64, end: u64) -> bool noalloc {
     }
 }
 
+// The value of u=N, with i after a comma and at most one space, or i alone.
+fn plain_value(b: Bytes, base: Priority) -> Option[Priority] noalloc {
+    let n = list.len(b)
+    if n == 1 && b[0] == b'i' {
+        return Some(Priority(urgency: base.urgency, incremental: true))
+    }
+    if n < 3 || n > 6 || b[0] != b'u' || b[1] != b'=' || b[2] < b'0' || b[2] > b'7' {
+        return None
+    }
+    let urgency = b[2] - b'0'
+    if n == 3 {
+        return Some(Priority(urgency, incremental: base.incremental))
+    }
+    if b[3] == b',' && b[n - 1] == b'i' && (n == 5 || n == 6 && b[4] == b' ') {
+        return Some(Priority(urgency, incremental: true))
+    }
+    None
+}
+
 /// Parses an RFC 9218 Priority dictionary onto base. Unknown or out-of-range parameters
 /// are ignored; syntax errors leave base unchanged (RFC 9218 §4, RFC 9651 §4.2.2).
 pub fn parse_onto(input: Bytes, base: Priority) -> Priority noalloc {
+    if let Some(p) = plain_value(input, base) {
+        return p
+    }
     let mut end = list.len(input)
     let mut at: u64 = 0
     // RFC 9651 section 4.2 discards only leading SP; a leading HTAB is a parse error.

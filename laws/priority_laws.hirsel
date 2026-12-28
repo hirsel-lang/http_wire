@@ -57,6 +57,10 @@ fn rfc9218_members_are_last_wins_and_invalid_values_fall_back() -> Result[(), St
         (b"", 3u8, false),
         (b"u=0", 0u8, false),
         (b"u=7, i", 7u8, true),
+        (b"u=4,i", 4u8, true),
+        (b"u=4,\ti", 4u8, true),
+        (b"u=4 i", 3u8, false),
+        (b"u=4,,i", 3u8, false),
         (b"i=?1, u=2;foo=bar, extra=\"a, b\", list=(1 2)", 2u8, true),
         (b"u=1, u=5, i, i=?0", 5u8, false),
         (b"u=8, i=?1", 3u8, true),
@@ -182,6 +186,41 @@ fn huffman_strings_match_rfc7541_and_bad_padding_is_malformed() -> Result[(), St
                 "the output limit was not kept",
             )?
         }
+    }
+    let mut r = std.rand.new(7541, 0)
+    for k in 0u64 .. 400 {
+        let mut text: Bytes = list.new()
+        for _ in 0u64 .. std.rand.below(mut r, 90) {
+            let any = std.rand.below(mut r, 8) < k % 4
+            let low: u8 = int.narrow(std.rand.below(mut r, 26))
+            list.push(
+                mut text,
+                if any {
+                    int.narrow(std.rand.below(mut r, 256))
+                } else {
+                    b'a' + low
+                },
+            )
+        }
+        let mut b = after_zeros(0)
+        for c in text {
+            let (code, n) = APPENDIX_B[int.widen(c)]
+            put(mut b, code, n)
+        }
+        let coded = closed(take b, 0xff)
+        let mut back: Bytes = b"kept"
+        field_coding.huffman_encode(text, mut back)
+        assert(
+            list.starts_with(back, b"kept")
+                && list.slice(back, 4, list.len(back))
+                    == coded, "string \(k) was not encoded by Appendix B",
+        )?
+        assert(field_coding.huffman_len(text) == list.len(coded), "string \(k) has a wrong length")?
+        let mut out: Bytes = list.new()
+        assert(
+            field_coding.huffman_decode(coded, 0, list.len(coded), 90, mut out) == Ok(())
+                && out == text, "string \(k) was not decoded",
+        )?
     }
     // "0" is 00000. Zero padding, a whole byte of padding, EOS, and EOS after a symbol.
     for coded in [b"\x00", b"\x07\xff", b"\xff", b"\xff\xff\xff\xff", b"\x07\xff\xff\xff\xff"] {
