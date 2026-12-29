@@ -71,293 +71,102 @@ const CLS_TOK_START: u8 = 0x40
 
 const CLS_OWS: u8 = 0x80
 
-const CHAR_CLASS: Inline[
-    u8,
-    256,
-] = [
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x80,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0xb0,
-    0x34,
-    0x00,
-    0x34,
-    0x34,
-    0x14,
-    0x34,
-    0x34,
-    0x30,
-    0x30,
-    0x77,
-    0x3c,
-    0x30,
-    0x36,
-    0x36,
-    0x3c,
-    0x3e,
-    0x3e,
-    0x3e,
-    0x3e,
-    0x3e,
-    0x3e,
-    0x3e,
-    0x3e,
-    0x3e,
-    0x3e,
-    0x34,
-    0x30,
-    0x30,
-    0x30,
-    0x30,
-    0x30,
-    0x30,
-    0x7c,
-    0x7c,
-    0x7c,
-    0x7c,
-    0x7c,
-    0x7c,
-    0x7c,
-    0x7c,
-    0x7c,
-    0x7c,
-    0x7c,
-    0x7c,
-    0x7c,
-    0x7c,
-    0x7c,
-    0x7c,
-    0x7c,
-    0x7c,
-    0x7c,
-    0x7c,
-    0x7c,
-    0x7c,
-    0x7c,
-    0x7c,
-    0x7c,
-    0x7c,
-    0x30,
-    0x20,
-    0x30,
-    0x34,
-    0x36,
-    0x34,
-    0x7f,
-    0x7f,
-    0x7f,
-    0x7f,
-    0x7f,
-    0x7f,
-    0x7f,
-    0x7f,
-    0x7f,
-    0x7f,
-    0x7f,
-    0x7f,
-    0x7f,
-    0x7f,
-    0x7f,
-    0x7f,
-    0x7f,
-    0x7f,
-    0x7f,
-    0x7f,
-    0x7f,
-    0x7f,
-    0x7f,
-    0x7f,
-    0x7f,
-    0x7f,
-    0x30,
-    0x34,
-    0x30,
-    0x34,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-    0x00,
-]
+const CHAR_CLASS: Inline[u8, 256] = char_class_table()
 
 const SIMD_HI_LUT: Inline[
     u8,
     16,
 ] = [0x01, 0x02, 0x04, 0x08, 0x10, 0x20, 0x40, 0x80, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00]
 
-const SIMD_KEY_LO: Inline[
-    u8,
-    16,
-] = [0x88, 0xc8, 0xc8, 0xc8, 0xc8, 0xc8, 0xc8, 0xc8, 0xc8, 0xc8, 0xc4, 0x40, 0x40, 0x44, 0x44, 0x60]
+const SIMD_KEY_LO: Inline[u8, 16] = simd_lo_lut(CLS_KEY_CONT)
 
-const SIMD_TOK_LO: Inline[
-    u8,
-    16,
-] = [0xe8, 0xfc, 0xf8, 0xfc, 0xfc, 0xfc, 0xfc, 0xfc, 0xf8, 0xf8, 0xfc, 0x54, 0xd0, 0x54, 0xf4, 0x74]
+const SIMD_TOK_LO: Inline[u8, 16] = simd_lo_lut(CLS_TOK_CONT)
 
-const SIMD_B64_LO: Inline[
-    u8,
-    16,
-] = [0xa8, 0xf8, 0xf8, 0xf8, 0xf8, 0xf8, 0xf8, 0xf8, 0xf8, 0xf8, 0xf0, 0x54, 0x50, 0x50, 0x50, 0x54]
+const SIMD_B64_LO: Inline[u8, 16] = simd_lo_lut(CLS_B64_DATA)
 
-fn scan_key_simd(b: Bytes, at: u64) -> u64 noalloc {
+fn char_class_table() -> Inline[u8, 256] noalloc {
+    let mut table: Inline[u8, 256] = [0; 256]
+    for i in 0u64 .. 256 {
+        let c: u8 = int.narrow(i)
+        let lower = c >= b'a' && c <= b'z'
+        let upper = c >= b'A' && c <= b'Z'
+        let digit = c >= b'0' && c <= b'9'
+        let alpha = lower || upper
+        let mut cls: u8 = 0
+        if lower || c == b'*' {
+            cls |= CLS_KEY_START
+        }
+        if lower || digit || c == b'_' || c == b'-' || c == b'.' || c == b'*' {
+            cls |= CLS_KEY_CONT
+        }
+        if alpha || c == b'*' {
+            cls |= CLS_TOK_START
+        }
+        if alpha
+            || digit
+            || c == b'!'
+            || c == b'#'
+            || c == b'$'
+            || c == b'%'
+            || c == b'&'
+            || c == b'\''
+            || c == b'*'
+            || c == b'+'
+            || c == b'-'
+            || c == b'.'
+            || c == b'^'
+            || c == b'_'
+            || c == b'`'
+            || c == b'|'
+            || c == b'~'
+            || c == b':'
+            || c == b'/' {
+            cls |= CLS_TOK_CONT
+        }
+        if alpha || digit || c == b'+' || c == b'/' {
+            cls |= CLS_B64_DATA
+        }
+        if c >= 0x20 && c <= 0x7e {
+            if c != b'"' && c != b'\\' {
+                cls |= CLS_STR_PLAIN
+            }
+            if c != b'"' && c != b'%' {
+                cls |= CLS_DISP_PLAIN
+            }
+        }
+        if c == 0x20 || c == 0x09 {
+            cls |= CLS_OWS
+        }
+        table[i] = cls
+    }
+    table
+}
+
+fn simd_lo_lut(cls: u8) -> Inline[u8, 16] noalloc {
+    let mut lut: Inline[u8, 16] = [0; 16]
+    for lo in 0u64 .. 16 {
+        let mut mask: u8 = 0
+        for hi in 0u64 .. 8 {
+            if (CHAR_CLASS[(hi << 4) | lo] & cls) != 0 {
+                mask |= 1u8 << int.narrow(hi)
+            }
+        }
+        lut[lo] = mask
+    }
+    lut
+}
+
+fn scan_class_simd(b: Bytes, at: u64, cls: u8) -> u64 noalloc {
     let n = list.len(b)
     let mut i = at
     let hi_lut: Simd[u8, 16] = simd.from(SIMD_HI_LUT)
-    let lo_lut: Simd[u8, 16] = simd.from(SIMD_KEY_LO)
+    let lo_lut: Simd[u8, 16] = if cls == CLS_KEY_CONT {
+        simd.from(SIMD_KEY_LO)
+    } else if cls == CLS_TOK_CONT {
+        simd.from(SIMD_TOK_LO)
+    } else {
+        simd.from(SIMD_B64_LO)
+    }
     let lo_mask: Simd[u8, 32] = simd.splat(0x0f)
     let zero: Simd[u8, 32] = simd.splat(0)
     while n - i >= 32 {
@@ -370,46 +179,23 @@ fn scan_key_simd(b: Bytes, at: u64) -> u64 noalloc {
         }
         i += 32
     }
-    while i < n && (CHAR_CLASS[int.widen(b[i])] & CLS_KEY_CONT) != 0 {
+    while i < n && (CHAR_CLASS[int.widen(b[i])] & cls) != 0 {
         i += 1
     }
     i
 }
 
-fn scan_tok_simd(b: Bytes, at: u64) -> u64 noalloc {
+fn scan_class_rest(b: Bytes, at: u64, cls: u8) -> u64 noalloc {
     let n = list.len(b)
     let mut i = at
-    let hi_lut: Simd[u8, 16] = simd.from(SIMD_HI_LUT)
-    let lo_lut: Simd[u8, 16] = simd.from(SIMD_TOK_LO)
-    let lo_mask: Simd[u8, 32] = simd.splat(0x0f)
-    let zero: Simd[u8, 32] = simd.splat(0)
-    while n - i >= 32 {
-        let v: Simd[u8, 32] = list.lanes(b, i)
-        let lo = simd.swizzle(lo_lut, v & lo_mask)
-        let hi = simd.swizzle(hi_lut, v >> 4)
-        let stop = simd.bitmask(simd.eq(lo & hi, zero))
-        if stop != 0 {
-            return i + int.widen(int.trailing_zeros(stop))
-        }
-        i += 32
-    }
-    while i < n && (CHAR_CLASS[int.widen(b[i])] & CLS_TOK_CONT) != 0 {
+    if i < n && (CHAR_CLASS[int.widen(b[i])] & cls) != 0 {
         i += 1
-    }
-    i
-}
-
-fn skip_key_rest(b: Bytes, at: u64) -> u64 noalloc {
-    let n = list.len(b)
-    let mut i = at
-    if i < n && (CHAR_CLASS[int.widen(b[i])] & CLS_KEY_CONT) != 0 {
-        i += 1
-        if i < n && (CHAR_CLASS[int.widen(b[i])] & CLS_KEY_CONT) != 0 {
+        if i < n && (CHAR_CLASS[int.widen(b[i])] & cls) != 0 {
             i += 1
             if n - i >= 32 {
-                return scan_key_simd(b, i)
+                return scan_class_simd(b, i, cls)
             }
-            while i < n && (CHAR_CLASS[int.widen(b[i])] & CLS_KEY_CONT) != 0 {
+            while i < n && (CHAR_CLASS[int.widen(b[i])] & cls) != 0 {
                 i += 1
             }
         }
@@ -422,30 +208,9 @@ fn skip_key(b: Bytes, at: u64) -> u64 noalloc {
     if at >= n || (CHAR_CLASS[int.widen(b[at])] & CLS_KEY_START) == 0 {
         return BAD_POS
     }
-    let mut i = at + 1
+    let i = at + 1
     if i < n && (CHAR_CLASS[int.widen(b[i])] & CLS_KEY_CONT) != 0 {
-        return skip_key_rest(b, i + 1)
-    }
-    i
-}
-
-fn skip_token_rest(b: Bytes, at: u64) -> u64 noalloc {
-    let n = list.len(b)
-    let mut i = at
-    if i < n && (CHAR_CLASS[int.widen(b[i])] & CLS_TOK_CONT) != 0 {
-        i += 1
-        if i < n && (CHAR_CLASS[int.widen(b[i])] & CLS_TOK_CONT) != 0 {
-            i += 1
-            if i < n && (CHAR_CLASS[int.widen(b[i])] & CLS_TOK_CONT) != 0 {
-                i += 1
-                if n - i >= 32 {
-                    return scan_tok_simd(b, i)
-                }
-                while i < n && (CHAR_CLASS[int.widen(b[i])] & CLS_TOK_CONT) != 0 {
-                    i += 1
-                }
-            }
-        }
+        return scan_class_rest(b, i + 1, CLS_KEY_CONT)
     }
     i
 }
@@ -477,126 +242,97 @@ fn read_pct_byte(b: Bytes, at: u64) -> u32 noalloc {
 
 fn skip_pct_utf8(b: Bytes, at: u64) -> u64 noalloc {
     let b0 = read_pct_byte(b, at)
-    if b0 >= 0x100 {
+    if b0 < 0x80 {
+        return at + 3
+    }
+    if b0 >= 0x100 || b0 < 0xc2 || b0 > 0xf4 {
         return BAD_POS
+    }
+    let mut rem: u64 = 1
+    let mut lo1: u32 = 0x80
+    let mut hi1: u32 = 0xbf
+    if b0 >= 0xe0 && b0 <= 0xef {
+        rem = 2
+        if b0 == 0xe0 {
+            lo1 = 0xa0
+        } else if b0 == 0xed {
+            hi1 = 0x9f
+        }
+    } else if b0 >= 0xf0 {
+        rem = 3
+        if b0 == 0xf0 {
+            lo1 = 0x90
+        } else if b0 == 0xf4 {
+            hi1 = 0x8f
+        }
     }
     let mut i = at + 3
-    if b0 < 0x80 {
-        return i
-    }
-    if b0 >= 0xc2 && b0 <= 0xdf {
-        let b1 = read_pct_byte(b, i)
-        if b1 < 0x80 || b1 > 0xbf {
-            return BAD_POS
-        }
-        return i + 3
-    }
-    if b0 >= 0xe0 && b0 <= 0xef {
-        let b1 = read_pct_byte(b, i)
-        let lo1: u32 = if b0 == 0xe0 {
-            0xa0
-        } else {
-            0x80
-        }
-        let hi1: u32 = if b0 == 0xed {
-            0x9f
-        } else {
-            0xbf
-        }
-        if b1 < lo1 || b1 > hi1 {
-            return BAD_POS
-        }
-        i += 3
-        let b2 = read_pct_byte(b, i)
-        if b2 < 0x80 || b2 > 0xbf {
-            return BAD_POS
-        }
-        return i + 3
-    }
-    if b0 >= 0xf0 && b0 <= 0xf4 {
-        let b1 = read_pct_byte(b, i)
-        let lo1: u32 = if b0 == 0xf0 {
-            0x90
-        } else {
-            0x80
-        }
-        let hi1: u32 = if b0 == 0xf4 {
-            0x8f
-        } else {
-            0xbf
-        }
-        if b1 < lo1 || b1 > hi1 {
-            return BAD_POS
-        }
-        i += 3
-        let b2 = read_pct_byte(b, i)
-        if b2 < 0x80 || b2 > 0xbf {
-            return BAD_POS
-        }
-        i += 3
-        let b3 = read_pct_byte(b, i)
-        if b3 < 0x80 || b3 > 0xbf {
-            return BAD_POS
-        }
-        return i + 3
-    }
-    BAD_POS
-}
-
-fn skip_display_string(b: Bytes, at: u64) -> u64 noalloc {
-    let n = list.len(b)
-    if n - at < 2 || b[at] != b'%' || b[at + 1] != b'"' {
+    let b1 = read_pct_byte(b, i)
+    if b1 < lo1 || b1 > hi1 {
         return BAD_POS
     }
-    let mut i = at + 2
-    if n - i >= 32 {
-        let shift60: Simd[u8, 32] = simd.splat(0x60)
-        let neg34: Simd[i8, 32] = simd.splat(-34)
-        let q_b: Simd[u8, 32] = simd.splat(b'"')
-        let p_b: Simd[u8, 32] = simd.splat(b'%')
-        while n - i >= 32 {
-            let v: Simd[u8, 32] = list.lanes(b, i)
-            let shifted: Simd[i8, 32] = simd.cast(simd.wrapping_add(v, shift60))
-            let bad_range: Simd[u8, 32] = simd.cast(simd.lt(neg34, shifted))
-            let stop = simd.bitmask(bad_range | simd.eq(v, q_b) | simd.eq(v, p_b))
+    i += 3
+    while rem > 1 {
+        let bx = read_pct_byte(b, i)
+        if bx < 0x80 || bx > 0xbf {
+            return BAD_POS
+        }
+        i += 3
+        rem -= 1
+    }
+    i
+}
+
+fn skip_quoted(b: Bytes, at: u64, esc: u8) -> u64 noalloc {
+    let n = list.len(b)
+    let mut i = at
+    let cls = if esc == b'%' {
+        CLS_DISP_PLAIN
+    } else {
+        CLS_STR_PLAIN
+    }
+    loop {
+        if n - i >= 16 {
+            let shift60: Simd[u8, 16] = simd.splat(0x60)
+            let neg34: Simd[i8, 16] = simd.splat(-34)
+            let q_b: Simd[u8, 16] = simd.splat(b'"')
+            let e_b: Simd[u8, 16] = simd.splat(esc)
+            let v: Simd[u8, 16] = list.lanes(b, i)
+            let shifted: Simd[i8, 16] = simd.cast(simd.wrapping_add(v, shift60))
+            let bad_range: Simd[u8, 16] = simd.cast(simd.lt(neg34, shifted))
+            let stop = simd.bitmask(bad_range | simd.eq(v, q_b) | simd.eq(v, e_b))
             if stop == 0 {
-                i += 32
+                i += 16
                 continue
             }
             i += int.widen(int.trailing_zeros(stop))
-            let ch = b[i]
-            if ch == b'"' {
-                return i + 1
+        } else {
+            while i < n && (CHAR_CLASS[int.widen(b[i])] & cls) != 0 {
+                i += 1
             }
-            if ch != b'%' {
+            if i >= n {
                 return BAD_POS
             }
-            i = skip_pct_utf8(b, i)
-            if i == BAD_POS {
-                return BAD_POS
-            }
-        }
-    }
-    while i < n {
-        while i < n && (CHAR_CLASS[int.widen(b[i])] & CLS_DISP_PLAIN) != 0 {
-            i += 1
-        }
-        if i >= n {
-            return BAD_POS
         }
         let ch = b[i]
         if ch == b'"' {
             return i + 1
         }
-        if ch != b'%' {
+        if ch != esc {
             return BAD_POS
         }
-        i = skip_pct_utf8(b, i)
-        if i == BAD_POS {
-            return BAD_POS
+        if esc == b'%' {
+            i = skip_pct_utf8(b, i)
+            if i == BAD_POS {
+                return BAD_POS
+            }
+        } else {
+            if i + 1 >= n || (b[i + 1] != b'"' && b[i + 1] != b'\\') {
+                return BAD_POS
+            }
+            i += 2
         }
     }
-    BAD_POS
 }
 
 fn skip_number(b: Bytes, at: u64, allow_decimal: bool) -> u64 noalloc {
@@ -638,92 +374,34 @@ fn skip_number(b: Bytes, at: u64, allow_decimal: bool) -> u64 noalloc {
     i
 }
 
-fn skip_string(b: Bytes, at: u64) -> u64 noalloc {
-    let n = list.len(b)
-    let mut i = at + 1
-    if n - i >= 32 {
-        let shift60: Simd[u8, 32] = simd.splat(0x60)
-        let neg34: Simd[i8, 32] = simd.splat(-34)
-        let q_b: Simd[u8, 32] = simd.splat(b'"')
-        let bs_b: Simd[u8, 32] = simd.splat(b'\\')
-        while n - i >= 32 {
-            let v: Simd[u8, 32] = list.lanes(b, i)
-            let shifted: Simd[i8, 32] = simd.cast(simd.wrapping_add(v, shift60))
-            let bad_range: Simd[u8, 32] = simd.cast(simd.lt(neg34, shifted))
-            let stop = simd.bitmask(bad_range | simd.eq(v, q_b) | simd.eq(v, bs_b))
-            if stop == 0 {
-                i += 32
-                continue
-            }
-            i += int.widen(int.trailing_zeros(stop))
-            let ch = b[i]
-            if ch == b'"' {
-                return i + 1
-            }
-            if ch != b'\\' {
-                return BAD_POS
-            }
-            i += 1
-            if i >= n {
-                return BAD_POS
-            }
-            let esc = b[i]
-            if esc != b'"' && esc != b'\\' {
-                return BAD_POS
-            }
-            i += 1
-        }
-    }
-    while i < n {
-        while i < n && (CHAR_CLASS[int.widen(b[i])] & CLS_STR_PLAIN) != 0 {
-            i += 1
-        }
-        if i >= n {
-            return BAD_POS
-        }
-        let ch = b[i]
-        if ch == b'"' {
-            return i + 1
-        }
-        if ch != b'\\' {
-            return BAD_POS
-        }
-        i += 1
-        if i >= n {
-            return BAD_POS
-        }
-        let esc = b[i]
-        if esc != b'"' && esc != b'\\' {
-            return BAD_POS
-        }
+fn urgency_from_number(b: Bytes, start: u64, end: u64, fallback: u8) -> u8 noalloc {
+    let mut i = start
+    let neg = b[i] == b'-'
+    if neg {
         i += 1
     }
-    BAD_POS
+    while i + 1 < end && b[i] == b'0' {
+        i += 1
+    }
+    if i + 1 == end {
+        let d = int.wrapping_sub(b[i], b'0')
+        if d <= 7 && (!neg || d == 0) {
+            return d
+        }
+    }
+    fallback
 }
 
 fn skip_byteseq(b: Bytes, at: u64) -> u64 noalloc {
     let n = list.len(b)
-    let mut i = at + 1
-    let base_at = i
+    let base_at = at + 1
+    let mut i = base_at
     if n - i >= 32 {
-        let hi_lut: Simd[u8, 16] = simd.from(SIMD_HI_LUT)
-        let lo_lut: Simd[u8, 16] = simd.from(SIMD_B64_LO)
-        let lo_mask: Simd[u8, 32] = simd.splat(0x0f)
-        let zero: Simd[u8, 32] = simd.splat(0)
-        while n - i >= 32 {
-            let v: Simd[u8, 32] = list.lanes(b, i)
-            let lo = simd.swizzle(lo_lut, v & lo_mask)
-            let hi = simd.swizzle(hi_lut, v >> 4)
-            let stop = simd.bitmask(simd.eq(lo & hi, zero))
-            if stop != 0 {
-                i += int.widen(int.trailing_zeros(stop))
-                break
-            }
-            i += 32
+        i = scan_class_simd(b, i, CLS_B64_DATA)
+    } else {
+        while i < n && (CHAR_CLASS[int.widen(b[i])] & CLS_B64_DATA) != 0 {
+            i += 1
         }
-    }
-    while i < n && (CHAR_CLASS[int.widen(b[i])] & CLS_B64_DATA) != 0 {
-        i += 1
     }
     if i >= n {
         return BAD_POS
@@ -759,13 +437,26 @@ fn skip_bare_item(b: Bytes, at: u64) -> u64 noalloc {
     }
     let c = b[at]
     if (CHAR_CLASS[int.widen(c)] & CLS_TOK_START) != 0 {
-        return skip_token_rest(b, at + 1)
+        let i = at + 1
+        if i < n && (CHAR_CLASS[int.widen(b[i])] & CLS_TOK_CONT) != 0 {
+            return scan_class_rest(b, i + 1, CLS_TOK_CONT)
+        }
+        return i
     }
     if int.wrapping_sub(c, b'0') < 10 || c == b'-' {
         return skip_number(b, at, true)
     }
-    if c == b'"' {
-        return skip_string(b, at)
+    if c == b'"' || c == b'%' {
+        let mut qstart = at + 1
+        let mut esc = b'\\'
+        if c == b'%' {
+            if n - at < 2 || b[at + 1] != b'"' {
+                return BAD_POS
+            }
+            qstart = at + 2
+            esc = b'%'
+        }
+        return skip_quoted(b, qstart, esc)
     }
     if c == b'?' {
         if at + 1 >= n {
@@ -785,9 +476,6 @@ fn skip_bare_item(b: Bytes, at: u64) -> u64 noalloc {
             return BAD_POS
         }
         return skip_number(b, at + 1, false)
-    }
-    if c == b'%' {
-        return skip_display_string(b, at)
     }
     BAD_POS
 }
@@ -845,6 +533,24 @@ fn skip_inner_list(b: Bytes, at: u64) -> u64 noalloc {
     }
 }
 
+fn skip_value(b: Bytes, at: u64) -> u64 noalloc {
+    let n = list.len(b)
+    if at >= n {
+        return BAD_POS
+    }
+    if b[at] == b'(' {
+        return skip_inner_list(b, at)
+    }
+    let after = skip_bare_item(b, at)
+    if after == BAD_POS {
+        return BAD_POS
+    }
+    if after < n && b[after] == b';' {
+        return skip_parameters(b, after)
+    }
+    after
+}
+
 fn parse_onto_general(input: Bytes, base: Priority) -> Priority noalloc {
     let n = list.len(input)
     let mut at: u64 = 0
@@ -858,13 +564,10 @@ fn parse_onto_general(input: Bytes, base: Priority) -> Priority noalloc {
     let mut incremental = base.incremental
     loop {
         let k0 = at
-        if at >= n || (CHAR_CLASS[int.widen(input[at])] & CLS_KEY_START) == 0 {
+        let c0 = input[k0]
+        at = skip_key(input, k0)
+        if at == BAD_POS {
             return base
-        }
-        let c0 = input[at]
-        at += 1
-        if at < n && (CHAR_CLASS[int.widen(input[at])] & CLS_KEY_CONT) != 0 {
-            at = skip_key_rest(input, at + 1)
         }
         let klen = at - k0
         if at < n && input[at] == b'=' {
@@ -872,144 +575,61 @@ fn parse_onto_general(input: Bytes, base: Priority) -> Priority noalloc {
             if at >= n {
                 return base
             }
-            let vc = input[at]
-            if klen == 1 && c0 == b'u' {
-                if vc == b'(' {
-                    at = skip_inner_list(input, at)
+            let v0 = at
+            let vc = input[v0]
+            let d0 = int.wrapping_sub(vc, b'0')
+            if klen == 1 && c0 == b'u' && (d0 < 10 || vc == b'-') {
+                if d0 <= 7
+                    && (
+                        v0 + 1 == n
+                            || (
+                                int.wrapping_sub(input[v0 + 1], b'0') >= 10 && input[v0 + 1] != b'.'
+                            )
+                    ) {
+                    urgency = d0
+                    at = v0 + 1
+                } else {
+                    at = skip_number(input, v0, true)
                     if at == BAD_POS {
                         return base
                     }
-                    urgency = base.urgency
-                } else {
-                    let d0 = int.wrapping_sub(vc, b'0')
-                    if d0 < 10 || vc == b'-' {
-                        let neg = vc == b'-'
-                        if neg {
-                            at += 1
-                            if at >= n {
-                                return base
-                            }
-                        }
-                        let fd = int.wrapping_sub(input[at], b'0')
-                        if fd >= 10 {
-                            return base
-                        }
-                        let start = at
-                        let mut val: u8 = if fd <= 7 {
-                            fd
-                        } else {
-                            8
-                        }
-                        at += 1
-                        while at < n {
-                            let d = int.wrapping_sub(input[at], b'0')
-                            if d >= 10 {
-                                break
-                            }
-                            at += 1
-                            if at - start > 15 {
-                                return base
-                            }
-                            if val <= 7 {
-                                let nv: u64 = int.widen(val) * 10 + int.widen(d)
-                                val = if nv <= 7 {
-                                    int.narrow(nv)
-                                } else {
-                                    8
-                                }
-                            }
-                        }
-                        if at < n && input[at] == b'.' {
-                            if at - start > 12 {
-                                return base
-                            }
-                            at += 1
-                            let fstart = at
-                            while at < n && int.wrapping_sub(input[at], b'0') < 10 {
-                                at += 1
-                                if at - fstart > 3 {
-                                    return base
-                                }
-                            }
-                            if at == fstart {
-                                return base
-                            }
-                            urgency = base.urgency
-                        } else if val <= 7 && (!neg || val == 0) {
-                            urgency = val
-                        } else {
-                            urgency = base.urgency
-                        }
-                    } else {
-                        at = skip_bare_item(input, at)
-                        if at == BAD_POS {
-                            return base
-                        }
-                        urgency = base.urgency
-                    }
-                    if at < n && input[at] == b';' {
-                        at = skip_parameters(input, at)
-                        if at == BAD_POS {
-                            return base
-                        }
+                    urgency = urgency_from_number(input, v0, at, base.urgency)
+                }
+                if at < n && input[at] == b';' {
+                    at = skip_parameters(input, at)
+                    if at == BAD_POS {
+                        return base
                     }
                 }
-            } else if klen == 1 && c0 == b'i' {
-                if vc == b'?' {
-                    if at + 1 >= n {
-                        return base
-                    }
-                    let bv = input[at + 1]
-                    if bv == b'0' {
-                        incremental = false
-                        at += 2
-                    } else if bv == b'1' {
-                        incremental = true
-                        at += 2
-                    } else {
-                        return base
-                    }
-                    if at < n && input[at] == b';' {
-                        at = skip_parameters(input, at)
-                        if at == BAD_POS {
-                            return base
-                        }
-                    }
-                } else if vc == b'(' {
-                    at = skip_inner_list(input, at)
-                    if at == BAD_POS {
-                        return base
-                    }
-                    incremental = base.incremental
+            } else if klen == 1 && c0 == b'i' && vc == b'?' {
+                if v0 + 1 >= n {
+                    return base
+                }
+                let bv = input[v0 + 1]
+                if bv == b'0' {
+                    incremental = false
+                } else if bv == b'1' {
+                    incremental = true
                 } else {
-                    at = skip_bare_item(input, at)
+                    return base
+                }
+                at = v0 + 2
+                if at < n && input[at] == b';' {
+                    at = skip_parameters(input, at)
                     if at == BAD_POS {
                         return base
                     }
-                    if at < n && input[at] == b';' {
-                        at = skip_parameters(input, at)
-                        if at == BAD_POS {
-                            return base
-                        }
-                    }
-                    incremental = base.incremental
                 }
             } else {
-                if vc == b'(' {
-                    at = skip_inner_list(input, at)
-                    if at == BAD_POS {
-                        return base
-                    }
-                } else {
-                    at = skip_bare_item(input, at)
-                    if at == BAD_POS {
-                        return base
-                    }
-                    if at < n && input[at] == b';' {
-                        at = skip_parameters(input, at)
-                        if at == BAD_POS {
-                            return base
-                        }
+                at = skip_value(input, v0)
+                if at == BAD_POS {
+                    return base
+                }
+                if klen == 1 {
+                    if c0 == b'u' {
+                        urgency = base.urgency
+                    } else if c0 == b'i' {
+                        incremental = base.incremental
                     }
                 }
             }
