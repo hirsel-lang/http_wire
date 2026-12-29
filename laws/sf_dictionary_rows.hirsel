@@ -10,7 +10,7 @@ type SfDictionaryRow {
 }
 
 fn sf_dictionary_rows() -> List[SfDictionaryRow] {
-    let mut rows: List[SfDictionaryRow] = list.with_capacity(433)
+    let mut rows: List[SfDictionaryRow] = list.with_capacity(582)
     list.push(
         mut rows,
         SfDictionaryRow(
@@ -5200,6 +5200,1794 @@ fn sf_dictionary_rows() -> List[SfDictionaryRow] {
         SfDictionaryRow(
             case_id: "param-dict.json:dictionary parameter value with thirteen integer digits and no fractional digits",
             raw_hex: "613b623d313131313131313131313131312e",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "binary.json:basic binary",
+            raw_hex: "783d3a614756736247383d3a2c20753d35",
+            must_fail: false,
+            urgency: 5u8,
+            incremental: false,
+            u_valid: true,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "binary.json:empty binary",
+            raw_hex: "783d3a3a2c20753d35",
+            must_fail: false,
+            urgency: 5u8,
+            incremental: false,
+            u_valid: true,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "binary.json:padding at beginning",
+            raw_hex: "783d3a3d614756736247383d3a2c20753d35",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "binary.json:padding in middle",
+            raw_hex: "783d3a613d4756736247383d3a2c20753d35",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "binary.json:unpadded",
+            raw_hex: "783d3a614756736247383a2c20753d35",
+            must_fail: false,
+            urgency: 5u8,
+            incremental: false,
+            u_valid: true,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "binary.json:partially padded",
+            raw_hex: "783d3a757575654756736247383d3a2c20753d35",
+            must_fail: false,
+            urgency: 5u8,
+            incremental: false,
+            u_valid: true,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "binary.json:extra padding",
+            raw_hex: "783d3a614756736247383d3d3a2c20753d35",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "binary.json:bad padding dot",
+            raw_hex: "783d3a614756736247382e3a2c20753d35",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "binary.json:bad end delimiter",
+            raw_hex: "783d3a614756736247383d2c20753d35",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "binary.json:extra whitespace",
+            raw_hex: "783d3a61475673622047383d3a2c20753d35",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "binary.json:all whitespace",
+            raw_hex: "783d3a202020203a2c20753d35",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "binary.json:extra chars",
+            raw_hex: "783d3a61475673624721383d3a2c20753d35",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "binary.json:suffix chars",
+            raw_hex: "783d3a614756736247383d213a2c20753d35",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "binary.json:non-zero pad bits",
+            raw_hex: "783d3a695a3d3d3a2c20753d35",
+            must_fail: false,
+            urgency: 5u8,
+            incremental: false,
+            u_valid: true,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "binary.json:non-ASCII binary",
+            raw_hex: "783d3a2f2b41683a2c20753d35",
+            must_fail: false,
+            urgency: 5u8,
+            incremental: false,
+            u_valid: true,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "binary.json:base64url binary",
+            raw_hex: "783d3a5f2d41683a2c20753d35",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "binary.json:binary prefix only",
+            raw_hex: "783d3a2c20753d35",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "boolean.json:basic true boolean",
+            raw_hex: "783d3f312c20753d35",
+            must_fail: false,
+            urgency: 5u8,
+            incremental: false,
+            u_valid: true,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "boolean.json:basic false boolean",
+            raw_hex: "783d3f302c20753d35",
+            must_fail: false,
+            urgency: 5u8,
+            incremental: false,
+            u_valid: true,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "boolean.json:unknown boolean",
+            raw_hex: "783d3f512c20753d35",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "boolean.json:whitespace boolean",
+            raw_hex: "783d3f20312c20753d35",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "boolean.json:negative zero boolean",
+            raw_hex: "783d3f2d302c20753d35",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "boolean.json:T boolean",
+            raw_hex: "783d3f542c20753d35",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "boolean.json:F boolean",
+            raw_hex: "783d3f462c20753d35",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "boolean.json:t boolean",
+            raw_hex: "783d3f742c20753d35",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "boolean.json:f boolean",
+            raw_hex: "783d3f662c20753d35",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "boolean.json:spelled-out True boolean",
+            raw_hex: "783d3f547275652c20753d35",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "boolean.json:spelled-out False boolean",
+            raw_hex: "783d3f46616c73652c20753d35",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "boolean.json:boolean prefix only",
+            raw_hex: "783d3f2c20753d35",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "date.json:date - 1970-01-01 00:00:00",
+            raw_hex: "783d40302c20753d35",
+            must_fail: false,
+            urgency: 5u8,
+            incremental: false,
+            u_valid: true,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "date.json:date - 2022-08-04 01:57:13",
+            raw_hex: "783d40313635393537383233332c20753d35",
+            must_fail: false,
+            urgency: 5u8,
+            incremental: false,
+            u_valid: true,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "date.json:date - 1917-05-30 22:02:47",
+            raw_hex: "783d402d313635393537383233332c20753d35",
+            must_fail: false,
+            urgency: 5u8,
+            incremental: false,
+            u_valid: true,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "date.json:date - 2^31",
+            raw_hex: "783d40323134373438333634382c20753d35",
+            must_fail: false,
+            urgency: 5u8,
+            incremental: false,
+            u_valid: true,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "date.json:date - 2^32",
+            raw_hex: "783d40343239343936373239362c20753d35",
+            must_fail: false,
+            urgency: 5u8,
+            incremental: false,
+            u_valid: true,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "date.json:interoperability max date - 9999-12-31 00:00:00",
+            raw_hex: "783d403235333430323231343430302c20753d35",
+            must_fail: false,
+            urgency: 5u8,
+            incremental: false,
+            u_valid: true,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "date.json:interoperability min date - 0001-01-01 00:00:00",
+            raw_hex: "783d402d36323133353539363830302c20753d35",
+            must_fail: false,
+            urgency: 5u8,
+            incremental: false,
+            u_valid: true,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "date.json:date - decimal",
+            raw_hex: "783d40313635393537383233332e31322c20753d35",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "date.json:syntactic max date - 999,999,999,999,999",
+            raw_hex: "783d403939393939393939393939393939392c20753d35",
+            must_fail: false,
+            urgency: 5u8,
+            incremental: false,
+            u_valid: true,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "date.json:syntactic min date - -999,999,999,999,999",
+            raw_hex: "783d402d3939393939393939393939393939392c20753d35",
+            must_fail: false,
+            urgency: 5u8,
+            incremental: false,
+            u_valid: true,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "date.json:too large syntactic date - 1,000,000,000,000,000",
+            raw_hex: "783d40313030303030303030303030303030302c20753d35",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "date.json:too small syntactic date - -1,000,000,000,000,000",
+            raw_hex: "783d402d313030303030303030303030303030302c20753d35",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "date.json:date with negative zero",
+            raw_hex: "783d402d302c20753d35",
+            must_fail: false,
+            urgency: 5u8,
+            incremental: false,
+            u_valid: true,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "date.json:date - empty",
+            raw_hex: "783d402c20753d35",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "date.json:date - sign only",
+            raw_hex: "783d402d2c20753d35",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "date.json:date - space",
+            raw_hex: "783d402031323334353637382c20753d35",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "date.json:date - non-digit",
+            raw_hex: "783d406162632c20753d35",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "display-string.json:basic display string (ascii content)",
+            raw_hex: "783d2522666f6f20626172222c20753d35",
+            must_fail: false,
+            urgency: 5u8,
+            incremental: false,
+            u_valid: true,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "display-string.json:all printable ascii",
+            raw_hex: "783d252220212532322324253235262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e222c20753d35",
+            must_fail: false,
+            urgency: 5u8,
+            incremental: false,
+            u_valid: true,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "display-string.json:non-ascii display string (uppercase escaping)",
+            raw_hex: "783d252266254333254243254333254243222c20753d35",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "display-string.json:non-ascii display string (lowercase escaping)",
+            raw_hex: "783d252266256333256263256333256263222c20753d35",
+            must_fail: false,
+            urgency: 5u8,
+            incremental: false,
+            u_valid: true,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "display-string.json:non-ascii display string (unescaped)",
+            raw_hex: "783d252266fcfc222c20753d35",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "display-string.json:tab in display string",
+            raw_hex: "783d252209222c20753d35",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "display-string.json:newline in display string",
+            raw_hex: "783d25220a222c20753d35",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "display-string.json:0x1f in display string",
+            raw_hex: "783d25221f222c20753d35",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "display-string.json:0x7f in display string",
+            raw_hex: "783d25227f222c20753d35",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "display-string.json:escaped newline in display string",
+            raw_hex: "783d2522253061222c20753d35",
+            must_fail: false,
+            urgency: 5u8,
+            incremental: false,
+            u_valid: true,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "display-string.json:escaped 0x1f in display string",
+            raw_hex: "783d2522253166222c20753d35",
+            must_fail: false,
+            urgency: 5u8,
+            incremental: false,
+            u_valid: true,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "display-string.json:escaped 0x7f in display string",
+            raw_hex: "783d2522253766222c20753d35",
+            must_fail: false,
+            urgency: 5u8,
+            incremental: false,
+            u_valid: true,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "display-string.json:single quoted display string",
+            raw_hex: "783d2527666f6f272c20753d35",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "display-string.json:unquoted display string",
+            raw_hex: "783d25666f6f2c20753d35",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "display-string.json:display string missing initial quote",
+            raw_hex: "783d25666f6f222c20753d35",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "display-string.json:unbalanced display string",
+            raw_hex: "783d2522666f6f2c20753d35",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "display-string.json:display string quoting",
+            raw_hex: "783d2522666f6f20253232626172253232205c2062617a222c20753d35",
+            must_fail: false,
+            urgency: 5u8,
+            incremental: false,
+            u_valid: true,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "display-string.json:bad display string escaping",
+            raw_hex: "783d2522666f6f2025612c20753d35",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "display-string.json:bad display string utf-8 (invalid 2-byte seq)",
+            raw_hex: "783d2522256333253238222c20753d35",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "display-string.json:bad display string utf-8 (invalid sequence id)",
+            raw_hex: "783d2522256130256131222c20753d35",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "display-string.json:bad display string utf-8 (invalid hex)",
+            raw_hex: "783d2522256730253177222c20753d35",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "display-string.json:bad display string utf-8 (invalid 3-byte seq)",
+            raw_hex: "783d2522256532253238256131222c20753d35",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "display-string.json:bad display string utf-8 (invalid 4-byte seq)",
+            raw_hex: "783d2522256630253238253863253238222c20753d35",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "display-string.json:BOM in display string",
+            raw_hex: "783d2522424f4d3a20256566256262256266222c20753d35",
+            must_fail: false,
+            urgency: 5u8,
+            incremental: false,
+            u_valid: true,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "display-string.json:two lines display string",
+            raw_hex: "783d2522666f6f2c20626172222c20753d35",
+            must_fail: false,
+            urgency: 5u8,
+            incremental: false,
+            u_valid: true,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "display-string.json:truncated display string escape (zero digits)",
+            raw_hex: "783d252225222c20753d35",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "display-string.json:over-encoded display string",
+            raw_hex: "783d2522253631222c20753d35",
+            must_fail: false,
+            urgency: 5u8,
+            incremental: false,
+            u_valid: true,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "examples.json:Foo-Example",
+            raw_hex: "783d323b20666f6f75726c3d2268747470733a2f2f666f6f2e6578616d706c652e636f6d2f222c20753d35",
+            must_fail: false,
+            urgency: 5u8,
+            incremental: false,
+            u_valid: true,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "examples.json:Example-IntHeader",
+            raw_hex: "783d313b20613b20623d3f302c20753d35",
+            must_fail: false,
+            urgency: 5u8,
+            incremental: false,
+            u_valid: true,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "examples.json:Example-IntItemHeader",
+            raw_hex: "783d352c20753d35",
+            must_fail: false,
+            urgency: 5u8,
+            incremental: false,
+            u_valid: true,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "examples.json:Example-IntItemHeader (params)",
+            raw_hex: "783d353b20666f6f3d6261722c20753d35",
+            must_fail: false,
+            urgency: 5u8,
+            incremental: false,
+            u_valid: true,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "examples.json:Example-IntegerHeader",
+            raw_hex: "783d34322c20753d35",
+            must_fail: false,
+            urgency: 5u8,
+            incremental: false,
+            u_valid: true,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "examples.json:Example-FloatHeader",
+            raw_hex: "783d342e352c20753d35",
+            must_fail: false,
+            urgency: 5u8,
+            incremental: false,
+            u_valid: true,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "examples.json:Example-StringHeader",
+            raw_hex: "783d2268656c6c6f20776f726c64222c20753d35",
+            must_fail: false,
+            urgency: 5u8,
+            incremental: false,
+            u_valid: true,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "examples.json:Example-BinaryHdr",
+            raw_hex: "783d3a63484a6c644756755a43423061476c7a49476c7a49474a70626d46796553426a623235305a5735304c673d3d3a2c20753d35",
+            must_fail: false,
+            urgency: 5u8,
+            incremental: false,
+            u_valid: true,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "examples.json:Example-BoolHdr",
+            raw_hex: "783d3f312c20753d35",
+            must_fail: false,
+            urgency: 5u8,
+            incremental: false,
+            u_valid: true,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "number.json:basic integer",
+            raw_hex: "783d34322c20753d35",
+            must_fail: false,
+            urgency: 5u8,
+            incremental: false,
+            u_valid: true,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "number.json:zero integer",
+            raw_hex: "783d302c20753d35",
+            must_fail: false,
+            urgency: 5u8,
+            incremental: false,
+            u_valid: true,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "number.json:negative zero",
+            raw_hex: "783d2d302c20753d35",
+            must_fail: false,
+            urgency: 5u8,
+            incremental: false,
+            u_valid: true,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "number.json:double negative zero",
+            raw_hex: "783d2d2d302c20753d35",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "number.json:negative integer",
+            raw_hex: "783d2d34322c20753d35",
+            must_fail: false,
+            urgency: 5u8,
+            incremental: false,
+            u_valid: true,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "number.json:leading 0 integer",
+            raw_hex: "783d3034322c20753d35",
+            must_fail: false,
+            urgency: 5u8,
+            incremental: false,
+            u_valid: true,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "number.json:leading 0 negative integer",
+            raw_hex: "783d2d3034322c20753d35",
+            must_fail: false,
+            urgency: 5u8,
+            incremental: false,
+            u_valid: true,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "number.json:leading 0 zero",
+            raw_hex: "783d30302c20753d35",
+            must_fail: false,
+            urgency: 5u8,
+            incremental: false,
+            u_valid: true,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "number.json:comma",
+            raw_hex: "783d322c332c20753d35",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "number.json:negative non-DIGIT first character",
+            raw_hex: "783d2d6132332c20753d35",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "number.json:sign out of place",
+            raw_hex: "783d342d322c20753d35",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "number.json:whitespace after sign",
+            raw_hex: "783d2d2034322c20753d35",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "number.json:long integer",
+            raw_hex: "783d3132333435363738393031323334352c20753d35",
+            must_fail: false,
+            urgency: 5u8,
+            incremental: false,
+            u_valid: true,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "number.json:long negative integer",
+            raw_hex: "783d2d3132333435363738393031323334352c20753d35",
+            must_fail: false,
+            urgency: 5u8,
+            incremental: false,
+            u_valid: true,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "number.json:too long integer",
+            raw_hex: "783d313233343536373839303132333435362c20753d35",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "number.json:negative too long integer",
+            raw_hex: "783d2d313233343536373839303132333435362c20753d35",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "number.json:too long integer with leading zeros",
+            raw_hex: "783d303030303030303030303030303030312c20753d35",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "number.json:negative too long integer with leading zeros",
+            raw_hex: "783d2d303030303030303030303030303030312c20753d35",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "number.json:15 digit integer with leading zeros",
+            raw_hex: "783d3030303030303030303030303030312c20753d35",
+            must_fail: false,
+            urgency: 5u8,
+            incremental: false,
+            u_valid: true,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "number.json:15 digit negative integer with leading zeros",
+            raw_hex: "783d2d3030303030303030303030303030312c20753d35",
+            must_fail: false,
+            urgency: 5u8,
+            incremental: false,
+            u_valid: true,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "number.json:simple decimal",
+            raw_hex: "783d312e32332c20753d35",
+            must_fail: false,
+            urgency: 5u8,
+            incremental: false,
+            u_valid: true,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "number.json:negative decimal",
+            raw_hex: "783d2d312e32332c20753d35",
+            must_fail: false,
+            urgency: 5u8,
+            incremental: false,
+            u_valid: true,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "number.json:decimal, whitespace after decimal",
+            raw_hex: "783d312e2032332c20753d35",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "number.json:decimal, whitespace before decimal",
+            raw_hex: "783d31202e32332c20753d35",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "number.json:negative decimal, whitespace after sign",
+            raw_hex: "783d2d20312e32332c20753d35",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "number.json:tricky precision decimal",
+            raw_hex: "783d3132333435363738393031322e312c20753d35",
+            must_fail: false,
+            urgency: 5u8,
+            incremental: false,
+            u_valid: true,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "number.json:double decimal decimal",
+            raw_hex: "783d312e352e342c20753d35",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "number.json:adjacent double decimal decimal",
+            raw_hex: "783d312e2e342c20753d35",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "number.json:decimal with three fractional digits",
+            raw_hex: "783d312e3132332c20753d35",
+            must_fail: false,
+            urgency: 5u8,
+            incremental: false,
+            u_valid: true,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "number.json:negative decimal with three fractional digits",
+            raw_hex: "783d2d312e3132332c20753d35",
+            must_fail: false,
+            urgency: 5u8,
+            incremental: false,
+            u_valid: true,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "number.json:decimal with zero fractional digits",
+            raw_hex: "783d312e2c20753d35",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "number.json:decimal with four fractional digits",
+            raw_hex: "783d312e313233342c20753d35",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "number.json:negative decimal with four fractional digits",
+            raw_hex: "783d2d312e313233342c20753d35",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "number.json:decimal with thirteen integer digits",
+            raw_hex: "783d313233343536373839303132332e302c20753d35",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "number.json:negative decimal with thirteen integer digits",
+            raw_hex: "783d2d313233343536373839303132332e302c20753d35",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "number.json:decimal with thirteen integer digits and no fractional digits",
+            raw_hex: "783d313233343536373839303132332e2c20753d35",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "number.json:negative decimal with thirteen integer digits and no fractional digits",
+            raw_hex: "783d2d313233343536373839303132332e2c20753d35",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "number.json:decimal with 1 significant digit and 1 insignificant digit",
+            raw_hex: "783d312e32302c20753d35",
+            must_fail: false,
+            urgency: 5u8,
+            incremental: false,
+            u_valid: true,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "number.json:decimal with 1 significant digit and 2 insignificant digits",
+            raw_hex: "783d312e3230302c20753d35",
+            must_fail: false,
+            urgency: 5u8,
+            incremental: false,
+            u_valid: true,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "number.json:decimal with 2 significant digits and 1 insignificant digit",
+            raw_hex: "783d312e3233302c20753d35",
+            must_fail: false,
+            urgency: 5u8,
+            incremental: false,
+            u_valid: true,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "string.json:basic string",
+            raw_hex: "783d22666f6f20626172222c20753d35",
+            must_fail: false,
+            urgency: 5u8,
+            incremental: false,
+            u_valid: true,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "string.json:empty string",
+            raw_hex: "783d22222c20753d35",
+            must_fail: false,
+            urgency: 5u8,
+            incremental: false,
+            u_valid: true,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "string.json:long string",
+            raw_hex: "783d22666f6f20666f6f20666f6f20666f6f20666f6f20666f6f20666f6f20666f6f20666f6f20666f6f20666f6f20666f6f20666f6f20666f6f20666f6f20666f6f20666f6f20666f6f20666f6f20666f6f20666f6f20666f6f20666f6f20666f6f20666f6f20666f6f20666f6f20666f6f20666f6f20666f6f20666f6f20666f6f20666f6f20666f6f20666f6f20666f6f20666f6f20666f6f20666f6f20666f6f20666f6f20666f6f20666f6f20666f6f20666f6f20666f6f20666f6f20666f6f20666f6f20666f6f20666f6f20666f6f20666f6f20666f6f20666f6f20666f6f20666f6f20666f6f20666f6f20666f6f20666f6f20666f6f20666f6f20666f6f20666f6f20222c20753d35",
+            must_fail: false,
+            urgency: 5u8,
+            incremental: false,
+            u_valid: true,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "string.json:whitespace string",
+            raw_hex: "783d22202020222c20753d35",
+            must_fail: false,
+            urgency: 5u8,
+            incremental: false,
+            u_valid: true,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "string.json:non-ascii string",
+            raw_hex: "783d2266fcfc222c20753d35",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "string.json:tab in string",
+            raw_hex: "783d2209222c20753d35",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "string.json:newline in string",
+            raw_hex: "783d22200a20222c20753d35",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "string.json:single quoted string",
+            raw_hex: "783d27666f6f272c20753d35",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "string.json:unbalanced string",
+            raw_hex: "783d22666f6f2c20753d35",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "string.json:string quoting",
+            raw_hex: "783d22666f6f205c226261725c22205c5c2062617a222c20753d35",
+            must_fail: false,
+            urgency: 5u8,
+            incremental: false,
+            u_valid: true,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "string.json:bad string quoting",
+            raw_hex: "783d22666f6f205c2c222c20753d35",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "string.json:ending string quote",
+            raw_hex: "783d22666f6f205c222c20753d35",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "string.json:abruptly ending string quote",
+            raw_hex: "783d22666f6f205c2c20753d35",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "string.json:two lines string",
+            raw_hex: "783d22666f6f2c20626172222c20753d35",
+            must_fail: false,
+            urgency: 5u8,
+            incremental: false,
+            u_valid: true,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "token.json:basic token - item",
+            raw_hex: "783d615f622d632e64333a662530302f2a2c20753d35",
+            must_fail: false,
+            urgency: 5u8,
+            incremental: false,
+            u_valid: true,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "token.json:token with capitals - item",
+            raw_hex: "783d666f6f4261722c20753d35",
+            must_fail: false,
+            urgency: 5u8,
+            incremental: false,
+            u_valid: true,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "token.json:token starting with capitals - item",
+            raw_hex: "783d466f6f4261722c20753d35",
+            must_fail: false,
+            urgency: 5u8,
+            incremental: false,
+            u_valid: true,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "param-list.json:parameter value with thirteen integer digits and no fractional digits",
+            raw_hex: "783d313b613d313233343536373839303132332e2c20753d35",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "listlist.json:single item list of lists",
+            raw_hex: "783d283432292c20753d35",
+            must_fail: false,
+            urgency: 5u8,
+            incremental: false,
+            u_valid: true,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "listlist.json:empty item list of lists",
+            raw_hex: "783d28292c20753d35",
+            must_fail: false,
+            urgency: 5u8,
+            incremental: false,
+            u_valid: true,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "listlist.json:extra whitespace list of lists",
+            raw_hex: "783d28202031202034322020292c20753d35",
+            must_fail: false,
+            urgency: 5u8,
+            incremental: false,
+            u_valid: true,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "listlist.json:wrong whitespace list of lists",
+            raw_hex: "783d283109203432292c20753d35",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "listlist.json:no trailing parenthesis list of lists",
+            raw_hex: "783d28312034322c20753d35",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "listlist.json:no spaces in inner-list",
+            raw_hex: "783d2861626322646566223f303132332a64585a332a78797a292c20753d35",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "listlist.json:no closing parenthesis",
+            raw_hex: "783d282c20753d35",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "listlist.json:nested inner lists",
+            raw_hex: "783d28283129292c20753d35",
+            must_fail: true,
+            urgency: 3u8,
+            incremental: false,
+            u_valid: false,
+            i_valid: false,
+        ),
+    )
+    list.push(
+        mut rows,
+        SfDictionaryRow(
+            case_id: "listlist.json:dictionary in inner list",
+            raw_hex: "783d28613d31292c20753d35",
             must_fail: true,
             urgency: 3u8,
             incremental: false,

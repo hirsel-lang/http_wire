@@ -6,8 +6,8 @@ Appendix C.
 The tables are available under the Revised BSD License described in the
 [IETF Trust Legal Provisions](https://trustee.ietf.org/documents/trust-legal-provisions/tlp-5/).
 
-`laws/sf_dictionary_rows.hirsel` restates every dictionary row of
-[httpwg/structured-field-tests](https://github.com/httpwg/structured-field-tests) at
+`laws/sf_dictionary_rows.hirsel` restates every dictionary row and wrapped item/inner-list
+test row of [httpwg/structured-field-tests](https://github.com/httpwg/structured-field-tests) at
 `d2631437ac370a3a231be9f1d71aa8bfbf91a007`, with each row's upstream expectation mapped to its
 RFC 9218 Priority. Copyright (c) 2018- IETF Trust and the persons identified as authors of the
 code, Revised BSD License; see `laws/LICENSE-structured-field-tests`.

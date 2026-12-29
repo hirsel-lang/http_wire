@@ -30,5 +30,6 @@ jobs:
         hirsel.ai/http_wire@1/laws/prefixed_integers_match_rfc7541_c1_at_every_cut
         hirsel.ai/http_wire@1/laws/rfc9218_field_values_are_canonical_and_reparse
         hirsel.ai/http_wire@1/laws/rfc9218_members_are_last_wins_and_invalid_values_fall_back
+        hirsel.ai/http_wire@1/laws/rfc9218_simd_block_boundaries_and_fast_paths_hold
         hirsel.ai/http_wire@1/laws/structured_field_dictionary_rows_set_priority_by_rfc9218
-      floors: '{".": 8}'
+      floors: '{".": 9}'

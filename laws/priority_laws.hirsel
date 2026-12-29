@@ -46,7 +46,7 @@ fn structured_field_dictionary_rows_set_priority_by_rfc9218() -> Result[(), Stri
     if !string.is_empty(bad) {
         fail(bad)
     }
-    assert(checked == 433, "the structured-field-tests dictionary corpus has 433 rows")
+    assert(checked == 582, "the structured-field-tests dictionary and item corpus has 582 rows")
 }
 
 @test
@@ -71,6 +71,38 @@ fn rfc9218_members_are_last_wins_and_invalid_values_fall_back() -> Result[(), St
         (b"i=1", 3u8, false),
         (b"u=1, U=0", 3u8, false),
         (b"u=1,", 3u8, false),
+        (b"u=1, x=@1659578233", 1u8, false),
+        (b"u=1, x=@-0", 1u8, false),
+        (b"u=1, x=@999999999999999", 1u8, false),
+        (b"u=1, x=@1000000000000000", 3u8, false),
+        (b"u=1, x=@1.0", 3u8, false),
+        (b"u=1, x=%\"f%c3%bc\"", 1u8, false),
+        (b"u=1, x=%\"f%C3%BC\"", 3u8, false),
+        (b"u=1, x=%\"%c0%af\"", 3u8, false),
+        (b"u=1, x=%\"%ed%a0%80\"", 3u8, false),
+        (b"u=1, x=%\"%f4%90%80%80\"", 3u8, false),
+        (b"u=1, x=%\"%c3\"", 3u8, false),
+        (b"u=1, x=%\"%e3%81\"", 3u8, false),
+        (b"u=1, x=%\"%f0%9f%98%80\"", 1u8, false),
+        (b"u=1, x=:K:", 3u8, false),
+        (b"u=1, x=:=:", 3u8, false),
+        (b"u=1, x=:==:", 3u8, false),
+        (b"u=1, x=:===:", 3u8, false),
+        (b"u=1, x=:====:", 3u8, false),
+        (b"u=1, x=:ab=a:", 3u8, false),
+        (b"u=1, x=:K7=:", 1u8, false),
+        (b"u=1, x=123456789012.123", 1u8, false),
+        (b"u=1, x=1234567890123.1", 3u8, false),
+        (b"u=1, x=1.", 3u8, false),
+        (b"u=1, x=-", 3u8, false),
+        (b"u=1;", 3u8, false),
+        (b"u=1;\ta=1", 3u8, false),
+        (b"\tu=1", 3u8, false),
+        (b"u=1\t", 1u8, false),
+        (b"u=1, x=(a\"b\")", 3u8, false),
+        (b"u=-0, i=?0", 0u8, false),
+        (b"u=000000000000007", 7u8, false),
+        (b"u=0000000000000007", 3u8, false),
     ]
     for (raw, urgency, incremental) in cases {
         if priority.parse(raw) != priority.priority(urgency, incremental) {
@@ -81,6 +113,111 @@ fn rfc9218_members_are_last_wins_and_invalid_values_fall_back() -> Result[(), St
     assert(priority.parse_onto(b"u=1, U=0", base) == base, "syntax error moved the base")?
     assert(priority.parse_onto(b"i=?0", base) == priority.priority(6, false), "i=?0 ignored")?
     assert(priority.parse_onto(b"u=9", base) == base, "out-of-range u replaced the base")
+}
+
+@test
+fn rfc9218_simd_block_boundaries_and_fast_paths_hold() -> Result[(), String] {
+    let base = priority.priority(6, true)
+    for u in 0u8 .. 8u8 {
+        let mut s: Bytes = [b'u', b'=', b'0' + u]
+        assert(priority.parse_onto(s, base) == priority.priority(u, true), "u=N failed")?
+        let mut s1 = clone(s)
+        list.append(mut s1, b",i")
+        assert(
+            priority.parse_onto(s1, priority.default()) == priority.priority(u, true),
+            "u=N,i failed",
+        )?
+        let mut s2 = clone(s)
+        list.append(mut s2, b", i=?0")
+        assert(priority.parse_onto(s2, base) == priority.priority(u, false), "u=N, i=?0 failed")?
+        let mut s3 = clone(s)
+        list.append(mut s3, b",i=?1")
+        assert(
+            priority.parse_onto(s3, priority.default()) == priority.priority(u, true),
+            "u=N,i=?1 failed",
+        )?
+    }
+    assert(
+        priority.parse_onto(b"i=?1", priority.default()) == priority.priority(3, true),
+        "i=?1 failed",
+    )?
+    assert(priority.parse_onto(b"u=2,i=?2", base) == base, "bad bool in fast range accepted")?
+    // Sweep SIMD 32-byte boundaries (0..=72) for strings, display strings, base64, keys, tokens.
+    for pad in 0u64 .. 73u64 {
+        // String with escaped quote and escaped backslash at pad, plus bad escape and DEL.
+        let mut str_ok: Bytes = b"s=\""
+        for _ in 0u64 .. pad {
+            list.push(mut str_ok, b'a')
+        }
+        list.append(mut str_ok, b"\\\"\\\\tail012345678901234567890123456789\", u=1")
+        assert(
+            priority.parse(str_ok) == priority.priority(1, false),
+            "string escape boundary failed",
+        )?
+        let mut str_bad_esc: Bytes = b"s=\""
+        for _ in 0u64 .. pad {
+            list.push(mut str_bad_esc, b'a')
+        }
+        list.append(mut str_bad_esc, b"\\xtail012345678901234567890123456789\", u=1")
+        assert(priority.parse(str_bad_esc) == priority.default(), "string bad escape accepted")?
+        let mut str_bad: Bytes = b"s=\""
+        for _ in 0u64 .. pad {
+            list.push(mut str_bad, b'a')
+        }
+        list.push(mut str_bad, 0x7f)
+        list.append(mut str_bad, b"\", u=1")
+        assert(priority.parse(str_bad) == priority.default(), "string DEL boundary accepted")?
+        // Display string with valid %c3%bc vs invalid %C3%BC at pad.
+        let mut disp_ok: Bytes = b"d=%\""
+        for _ in 0u64 .. pad {
+            list.push(mut disp_ok, b'a')
+        }
+        list.append(mut disp_ok, b"%c3%bcz\", u=2")
+        assert(
+            priority.parse(disp_ok) == priority.priority(2, false),
+            "dispstring boundary failed",
+        )?
+        let mut disp_bad: Bytes = b"d=%\""
+        for _ in 0u64 .. pad {
+            list.push(mut disp_bad, b'a')
+        }
+        list.append(mut disp_bad, b"%C3%BC\", u=2")
+        assert(priority.parse(disp_bad) == priority.default(), "dispstring bad pct accepted")?
+        // Base64 with valid 4*k length vs invalid char at pad.
+        let b64_len = (pad / 4) * 4
+        let mut b64_ok: Bytes = b"b=:"
+        for _ in 0u64 .. b64_len {
+            list.push(mut b64_ok, b'A')
+        }
+        list.append(mut b64_ok, b":, u=4")
+        assert(priority.parse(b64_ok) == priority.priority(4, false), "base64 boundary failed")?
+        let mut b64_bad: Bytes = b"b=:"
+        for _ in 0u64 .. pad {
+            list.push(mut b64_bad, b'A')
+        }
+        list.push(mut b64_bad, b'!')
+        list.append(mut b64_bad, b":, u=4")
+        assert(priority.parse(b64_bad) == priority.default(), "base64 bad char accepted")?
+        // Long key and token across 32-byte boundaries.
+        let mut kt_ok: Bytes = b"k"
+        for _ in 0u64 .. pad {
+            list.push(mut kt_ok, b'a')
+        }
+        list.append(mut kt_ok, b"=t")
+        for _ in 0u64 .. pad {
+            list.push(mut kt_ok, b'Z')
+        }
+        list.append(mut kt_ok, b", u=5, i")
+        assert(priority.parse(kt_ok) == priority.priority(5, true), "key/token boundary failed")?
+        let mut kt_bad: Bytes = b"k"
+        for _ in 0u64 .. pad {
+            list.push(mut kt_bad, b'a')
+        }
+        list.push(mut kt_bad, b'A')
+        list.append(mut kt_bad, b"=1, u=5")
+        assert(priority.parse(kt_bad) == priority.default(), "uppercase in key accepted")?
+    }
+    Ok(())
 }
 
 @test
