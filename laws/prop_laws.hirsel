@@ -1,0 +1,177 @@
+/// Property-based fuzzing for HPACK/QPACK prefixed integers, Huffman coding,
+/// and RFC 9218 Priority fields.
+
+const PROP_MAX_INTEGER: u64 = 0x3fffffffffffffff
+
+fn prop_config(seed: u64, cases: u64) -> std.prop.Config noalloc {
+    let mut c = std.prop.config()
+    c.seed = seed
+    c.cases = cases
+    c
+}
+
+/// Prefixed integers across all widths 1..=8 round-trip, preserve upper flag bits,
+/// and return Ok(None) without advancing the cursor on every strict prefix.
+@test
+fn prop_prefixed_integer_round_trip_and_fuzz() -> Result[(), ()] {
+    let round_trip_gen = std.prop.triple(
+        std.prop.u64_in(1, 8),
+        std.prop.u8_any(),
+        std
+            .prop
+            .one_of([
+            std.prop.u64_in(0, 260),
+            std.prop.u64_in(0, 65536),
+            std.prop.u64_in(0, PROP_MAX_INTEGER),
+        ]),
+    )
+    std.prop.check(
+        prop_config(754101, 200),
+        round_trip_gen,
+        fn(case: (u64, u8, u64)) -> Result[(), String] nowait {
+            let (bits, raw_flags, n) = case
+            let mask_u8: u8 = int.narrow((1u64 << bits) - 1)
+            let flags = raw_flags & (0xffu8 ^ mask_u8)
+            let mut wire: Bytes = list.new()
+            field_coding.write_prefixed(n, bits, flags, mut wire)
+            let end = list.len(wire)
+            if end == 0 {
+                return Error("write_prefixed produced empty output")
+            }
+            if (wire[0] & (0xffu8 ^ mask_u8)) != flags {
+                return Error("upper flag bits were not preserved")
+            }
+            for cut in 0u64 .. end {
+                let mut at = 0u64
+                if field_coding.read_prefixed(wire, mut at, cut, bits) != Ok(None) || at != 0 {
+                    return Error("strict prefix did not return Ok(None) with unchanged cursor")
+                }
+            }
+            let mut at = 0u64
+            if field_coding.read_prefixed(wire, mut at, end, bits) != Ok(Some(n)) || at != end {
+                return Error("prefixed integer did not round-trip")
+            }
+            Ok(())
+        },
+    )?
+    // Arbitrary byte streams never trap and keep cursor / bound invariants.
+    let fuzz_gen = std.prop.pair(std.prop.u64_in(1, 8), std.prop.bytes_of(0, 24))
+    std.prop.check(
+        prop_config(754102, 200),
+        fuzz_gen,
+        fn(case: (u64, Bytes)) -> Result[(), String] nowait {
+            let (bits, raw) = case
+            let end = list.len(raw)
+            let mut at = 0u64
+            match field_coding.read_prefixed(raw, mut at, end, bits) {
+                Ok(Some(v)) => {
+                    if v > PROP_MAX_INTEGER || at == 0 || at > end {
+                        return Error("decoded integer violated bounds or cursor invariant")
+                    }
+                },
+                Ok(None) | Error(Malformed) => {
+                    if at != 0 {
+                        return Error("incomplete or malformed read moved cursor")
+                    }
+                },
+                Error(TooLong) => return Error("read_prefixed must not return TooLong"),
+            }
+            Ok(())
+        },
+    )
+}
+
+/// Arbitrary bytes round-trip through huffman_encode/huffman_len/huffman_decode,
+/// and arbitrary wire bytes never trap or violate the output limit in huffman_decode.
+@test
+fn prop_huffman_round_trip_and_fuzz() -> Result[(), ()] {
+    std.prop.check(
+        prop_config(754103, 150),
+        std.prop.bytes_of(0, 128),
+        fn(plain: Bytes) -> Result[(), String] nowait {
+            let mut coded: Bytes = list.new()
+            field_coding.huffman_encode(plain, mut coded)
+            if field_coding.huffman_len(plain) != list.len(coded) {
+                return Error("huffman_len disagreed with huffman_encode")
+            }
+            let mut decoded: Bytes = list.new()
+            if field_coding.huffman_decode(coded, 0, list.len(coded), list.len(plain), mut decoded)
+                != Ok(())
+                || decoded != plain {
+                return Error("huffman_decode did not invert huffman_encode")
+            }
+            if list.len(plain) > 0 {
+                let mut short: Bytes = list.new()
+                let limit = list.len(plain) - 1
+                if field_coding.huffman_decode(coded, 0, list.len(coded), limit, mut short)
+                    != Error(TooLong)
+                    || list.len(short) != limit {
+                    return Error("huffman_decode did not enforce output limit")
+                }
+            }
+            Ok(())
+        },
+    )?
+    let fuzz_gen = std.prop.pair(std.prop.bytes_of(0, 64), std.prop.u64_in(0, 128))
+    std.prop.check(
+        prop_config(754104, 200),
+        fuzz_gen,
+        fn(case: (Bytes, u64)) -> Result[(), String] nowait {
+            let (coded, limit) = case
+            let mut out: Bytes = b"pre"
+            match field_coding.huffman_decode(coded, 0, list.len(coded), limit, mut out) {
+                Ok(()) => {
+                    if !list.starts_with(out, b"pre") || list.len(out) > 3 + limit {
+                        return Error("valid decode corrupted prefix or exceeded limit")
+                    }
+                    let decoded = list.slice(out, 3, list.len(out))
+                    let mut recoded: Bytes = list.new()
+                    field_coding.huffman_encode(decoded, mut recoded)
+                    if recoded != coded {
+                        return Error("valid huffman wire bytes were not canonical")
+                    }
+                },
+                Error(TooLong) => {
+                    if !list.starts_with(out, b"pre") || list.len(out) != 3 + limit {
+                        return Error("TooLong did not stop cleanly at limit")
+                    }
+                },
+                Error(Malformed) => {
+                    if !list.starts_with(out, b"pre") || list.len(out) > 3 + limit {
+                        return Error("Malformed decode corrupted prefix or exceeded limit")
+                    }
+                },
+            }
+            Ok(())
+        },
+    )
+}
+
+/// Arbitrary inputs to RFC 9218 Priority parsing never trap, always yield valid urgency <= 7,
+/// and canonical formatting round-trips for all priority values.
+@test
+fn prop_priority_parser_fuzz_and_round_trip() -> Result[(), ()] {
+    let fuzz_gen = std.prop.triple(std.prop.bytes_of(0, 96), std.prop.u8_any(), std.prop.bool_())
+    std.prop.check(
+        prop_config(921801, 250),
+        fuzz_gen,
+        fn(case: (Bytes, u8, bool)) -> Result[(), String] nowait {
+            let (raw, raw_u, inc) = case
+            let parsed = priority.parse(raw)
+            if parsed.urgency > priority.MAX_URGENCY {
+                return Error("parse returned urgency above MAX_URGENCY")
+            }
+            let base = priority.priority(raw_u, inc)
+            let onto = priority.parse_onto(raw, base)
+            if onto.urgency > priority.MAX_URGENCY {
+                return Error("parse_onto returned urgency above MAX_URGENCY")
+            }
+            let mut formatted: Bytes = list.new()
+            priority.format(base, mut formatted)
+            if priority.parse(formatted) != base {
+                return Error("priority.format did not round-trip through parse")
+            }
+            Ok(())
+        },
+    )
+}

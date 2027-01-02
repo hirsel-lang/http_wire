@@ -394,6 +394,7 @@ pub fn read_prefixed(
     end: u64,
     bits: u64,
 ) -> Result[Option[u64], CodingError] noalloc {
+    assert(bits >= 1 && bits <= 8)
     if at >= end {
         return Ok(None)
     }
@@ -431,6 +432,8 @@ pub fn read_prefixed(
 /// the prefix in the first byte. bits is the prefix width, 1 through 8, and n is at most
 /// 2^62 - 1. Alloc: growth of out. Fails: Capacity. Cost: O(bytes written).
 pub fn write_prefixed(n: u64, bits: u64, flags: u8, mut out: Bytes) {
+    assert(bits >= 1 && bits <= 8)
+    assert(n <= MAX_INTEGER)
     let mask: u64 = (1u64 << bits) - 1
     if n < mask {
         let low: u8 = int.narrow(n)

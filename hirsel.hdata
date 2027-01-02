@@ -18,6 +18,7 @@ pkg_v1.Package(
             ("laws/huffman_laws.hirsel", "laws"),
             ("laws/index_laws.hirsel", "laws"),
             ("laws/priority_laws.hirsel", "laws"),
+            ("laws/prop_laws.hirsel", "laws"),
             ("laws/sf_dictionary_rows.hirsel", "laws"),
         ],
         grants: [],
